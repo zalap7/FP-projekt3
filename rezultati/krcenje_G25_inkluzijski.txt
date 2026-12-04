@@ -1,0 +1,16 @@
+----- START -----
+graf=G25, n=25, m=55, nacin=inkluzijski, meja=10000
+začetni graph6=X~`EERMg@?C?_CgFG?A??O?LO?u??A??B???_??e??FK???K??@
+... klicev SAT: 1000, čas: 4.8 s
+... klicev SAT: 2000, čas: 11.0 s
+... klicev SAT: 3000, čas: 19.3 s
+... klicev SAT: 4000, čas: 28.0 s
+... klicev SAT: 5000, čas: 37.7 s
+... klicev SAT: 6000, čas: 47.8 s
+... klicev SAT: 7000, čas: 58.3 s
+... klicev SAT: 8000, čas: 66.2 s
+... klicev SAT: 9000, čas: 75.4 s
+KONEC: najdenih minimumov=0, popolno=False, klicev SAT=9985, čas=84.5 s
+Velikosti minimumov (n, m): število
+Pregled NI popoln: seznam minimumov morda ni popoln.
+----- END -----

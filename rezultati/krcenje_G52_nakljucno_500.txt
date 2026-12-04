@@ -1,0 +1,638 @@
+----- START -----
+graf=G52, n=52, m=114, nacin=nakljucno, meja=None
+začetni graph6=s~aKMU?_K?wD_?_?o?L?D_?A??K??L??U???_??K???q??D_???_???o???K_??DO???@????I????J????T?????O????I?????k????DO?????O?????g?????I_????DO?????@??????I??????I_?????S_??????G??????H???????e??????DG???????G???????c???????H_??????D
+ponovitev 1: n=40, m=87, nov
+ponovitev 2: n=40, m=87, nov
+ponovitev 3: n=40, m=87, nov
+ponovitev 4: n=40, m=87, že najden
+... klicev SAT: 1000, čas: 11.1 s
+ponovitev 5: n=40, m=87, nov
+ponovitev 6: n=40, m=87, nov
+ponovitev 7: n=40, m=87, že najden
+ponovitev 8: n=40, m=87, nov
+ponovitev 9: n=40, m=87, že najden
+ponovitev 10: n=40, m=87, že najden
+... klicev SAT: 2000, čas: 23.3 s
+ponovitev 11: n=40, m=87, že najden
+ponovitev 12: n=40, m=87, že najden
+ponovitev 13: n=40, m=87, nov
+ponovitev 14: n=40, m=87, že najden
+ponovitev 15: n=40, m=87, že najden
+... klicev SAT: 3000, čas: 36.6 s
+ponovitev 16: n=40, m=87, že najden
+ponovitev 17: n=40, m=87, že najden
+ponovitev 18: n=40, m=87, že najden
+ponovitev 19: n=40, m=87, že najden
+ponovitev 20: n=40, m=87, nov
+... klicev SAT: 4000, čas: 49.2 s
+ponovitev 21: n=40, m=87, že najden
+ponovitev 22: n=40, m=87, že najden
+ponovitev 23: n=40, m=87, že najden
+ponovitev 24: n=40, m=87, že najden
+ponovitev 25: n=40, m=87, že najden
+... klicev SAT: 5000, čas: 61.7 s
+ponovitev 26: n=40, m=87, že najden
+ponovitev 27: n=40, m=87, že najden
+ponovitev 28: n=40, m=87, že najden
+ponovitev 29: n=40, m=87, že najden
+... klicev SAT: 6000, čas: 74.6 s
+ponovitev 30: n=40, m=87, že najden
+ponovitev 31: n=40, m=87, že najden
+ponovitev 32: n=40, m=87, že najden
+ponovitev 33: n=40, m=87, že najden
+ponovitev 34: n=40, m=87, že najden
+... klicev SAT: 7000, čas: 88.5 s
+ponovitev 35: n=40, m=87, že najden
+ponovitev 36: n=40, m=87, že najden
+ponovitev 37: n=40, m=87, že najden
+ponovitev 38: n=40, m=87, že najden
+ponovitev 39: n=40, m=87, že najden
+ponovitev 40: n=40, m=87, že najden
+... klicev SAT: 8000, čas: 102.2 s
+ponovitev 41: n=40, m=87, že najden
+ponovitev 42: n=40, m=87, že najden
+ponovitev 43: n=40, m=87, že najden
+ponovitev 44: n=40, m=87, že najden
+ponovitev 45: n=40, m=87, že najden
+... klicev SAT: 9000, čas: 115.7 s
+ponovitev 46: n=40, m=87, že najden
+ponovitev 47: n=40, m=87, že najden
+ponovitev 48: n=40, m=87, že najden
+ponovitev 49: n=40, m=87, že najden
+ponovitev 50: n=40, m=87, že najden
+... klicev SAT: 10000, čas: 129.3 s
+ponovitev 51: n=40, m=87, že najden
+ponovitev 52: n=40, m=87, že najden
+ponovitev 53: n=40, m=87, že najden
+ponovitev 54: n=40, m=87, že najden
+ponovitev 55: n=40, m=87, že najden
+... klicev SAT: 11000, čas: 141.8 s
+ponovitev 56: n=40, m=87, že najden
+ponovitev 57: n=40, m=87, že najden
+ponovitev 58: n=40, m=87, že najden
+ponovitev 59: n=40, m=87, že najden
+ponovitev 60: n=40, m=87, že najden
+... klicev SAT: 12000, čas: 155.0 s
+ponovitev 61: n=40, m=87, že najden
+ponovitev 62: n=40, m=87, že najden
+ponovitev 63: n=40, m=87, že najden
+ponovitev 64: n=40, m=87, že najden
+ponovitev 65: n=40, m=87, že najden
+... klicev SAT: 13000, čas: 167.6 s
+ponovitev 66: n=40, m=87, že najden
+ponovitev 67: n=40, m=87, že najden
+ponovitev 68: n=40, m=87, že najden
+ponovitev 69: n=40, m=87, že najden
+ponovitev 70: n=40, m=87, že najden
+... klicev SAT: 14000, čas: 180.4 s
+ponovitev 71: n=40, m=87, že najden
+ponovitev 72: n=40, m=87, že najden
+ponovitev 73: n=40, m=87, že najden
+ponovitev 74: n=40, m=87, že najden
+ponovitev 75: n=40, m=87, že najden
+ponovitev 76: n=40, m=87, že najden
+... klicev SAT: 15000, čas: 194.4 s
+ponovitev 77: n=40, m=87, že najden
+ponovitev 78: n=40, m=87, že najden
+ponovitev 79: n=40, m=87, že najden
+ponovitev 80: n=40, m=87, že najden
+ponovitev 81: n=40, m=87, že najden
+... klicev SAT: 16000, čas: 207.1 s
+ponovitev 82: n=40, m=87, že najden
+ponovitev 83: n=40, m=87, že najden
+ponovitev 84: n=40, m=87, že najden
+ponovitev 85: n=40, m=87, že najden
+ponovitev 86: n=40, m=87, že najden
+... klicev SAT: 17000, čas: 219.9 s
+ponovitev 87: n=40, m=87, že najden
+ponovitev 88: n=40, m=87, že najden
+ponovitev 89: n=40, m=87, že najden
+ponovitev 90: n=40, m=87, že najden
+ponovitev 91: n=40, m=87, že najden
+... klicev SAT: 18000, čas: 232.7 s
+ponovitev 92: n=40, m=87, že najden
+ponovitev 93: n=40, m=87, že najden
+ponovitev 94: n=40, m=87, že najden
+ponovitev 95: n=40, m=87, že najden
+ponovitev 96: n=40, m=87, že najden
+... klicev SAT: 19000, čas: 244.8 s
+ponovitev 97: n=40, m=87, že najden
+ponovitev 98: n=40, m=87, že najden
+ponovitev 99: n=40, m=87, že najden
+ponovitev 100: n=40, m=87, že najden
+ponovitev 101: n=40, m=87, že najden
+... klicev SAT: 20000, čas: 257.5 s
+ponovitev 102: n=40, m=87, že najden
+ponovitev 103: n=40, m=87, že najden
+ponovitev 104: n=40, m=87, že najden
+ponovitev 105: n=40, m=87, že najden
+ponovitev 106: n=40, m=87, že najden
+... klicev SAT: 21000, čas: 269.6 s
+ponovitev 107: n=40, m=87, že najden
+ponovitev 108: n=40, m=87, že najden
+ponovitev 109: n=40, m=87, že najden
+ponovitev 110: n=40, m=87, že najden
+ponovitev 111: n=40, m=87, že najden
+ponovitev 112: n=40, m=87, že najden
+... klicev SAT: 22000, čas: 282.1 s
+ponovitev 113: n=40, m=87, že najden
+ponovitev 114: n=40, m=87, že najden
+ponovitev 115: n=40, m=87, že najden
+ponovitev 116: n=40, m=87, že najden
+... klicev SAT: 23000, čas: 295.0 s
+ponovitev 117: n=40, m=87, že najden
+ponovitev 118: n=40, m=87, že najden
+ponovitev 119: n=40, m=87, že najden
+ponovitev 120: n=40, m=87, že najden
+ponovitev 121: n=40, m=87, že najden
+... klicev SAT: 24000, čas: 307.3 s
+ponovitev 122: n=40, m=87, že najden
+ponovitev 123: n=40, m=87, že najden
+ponovitev 124: n=40, m=87, že najden
+ponovitev 125: n=40, m=87, že najden
+ponovitev 126: n=40, m=87, že najden
+... klicev SAT: 25000, čas: 319.5 s
+ponovitev 127: n=40, m=87, že najden
+ponovitev 128: n=40, m=87, že najden
+ponovitev 129: n=40, m=87, že najden
+ponovitev 130: n=40, m=87, že najden
+ponovitev 131: n=40, m=87, že najden
+ponovitev 132: n=40, m=87, že najden
+... klicev SAT: 26000, čas: 331.8 s
+ponovitev 133: n=40, m=87, že najden
+ponovitev 134: n=40, m=87, že najden
+ponovitev 135: n=40, m=87, že najden
+ponovitev 136: n=40, m=87, že najden
+ponovitev 137: n=40, m=87, že najden
+... klicev SAT: 27000, čas: 345.0 s
+ponovitev 138: n=40, m=87, že najden
+ponovitev 139: n=40, m=87, že najden
+ponovitev 140: n=40, m=87, že najden
+ponovitev 141: n=40, m=87, že najden
+ponovitev 142: n=40, m=87, že najden
+... klicev SAT: 28000, čas: 358.4 s
+ponovitev 143: n=40, m=87, že najden
+ponovitev 144: n=40, m=87, že najden
+ponovitev 145: n=40, m=87, že najden
+ponovitev 146: n=40, m=87, že najden
+... klicev SAT: 29000, čas: 371.0 s
+ponovitev 147: n=40, m=87, že najden
+ponovitev 148: n=40, m=87, že najden
+ponovitev 149: n=40, m=87, že najden
+ponovitev 150: n=40, m=87, že najden
+ponovitev 151: n=40, m=87, že najden
+... klicev SAT: 30000, čas: 383.2 s
+ponovitev 152: n=40, m=87, že najden
+ponovitev 153: n=40, m=87, že najden
+ponovitev 154: n=40, m=87, že najden
+ponovitev 155: n=40, m=87, že najden
+ponovitev 156: n=40, m=87, že najden
+... klicev SAT: 31000, čas: 395.5 s
+ponovitev 157: n=40, m=87, že najden
+ponovitev 158: n=40, m=87, že najden
+ponovitev 159: n=40, m=87, že najden
+ponovitev 160: n=40, m=87, že najden
+ponovitev 161: n=40, m=87, že najden
+... klicev SAT: 32000, čas: 407.5 s
+ponovitev 162: n=40, m=87, že najden
+ponovitev 163: n=40, m=87, že najden
+ponovitev 164: n=40, m=87, že najden
+ponovitev 165: n=40, m=87, že najden
+ponovitev 166: n=40, m=87, že najden
+... klicev SAT: 33000, čas: 420.8 s
+ponovitev 167: n=40, m=87, že najden
+ponovitev 168: n=40, m=87, že najden
+ponovitev 169: n=40, m=87, že najden
+ponovitev 170: n=40, m=87, že najden
+ponovitev 171: n=40, m=87, že najden
+... klicev SAT: 34000, čas: 434.1 s
+ponovitev 172: n=40, m=87, že najden
+ponovitev 173: n=40, m=87, že najden
+ponovitev 174: n=40, m=87, že najden
+ponovitev 175: n=40, m=87, že najden
+ponovitev 176: n=40, m=87, že najden
+... klicev SAT: 35000, čas: 448.2 s
+ponovitev 177: n=40, m=87, že najden
+ponovitev 178: n=40, m=87, že najden
+ponovitev 179: n=40, m=87, že najden
+ponovitev 180: n=40, m=87, že najden
+ponovitev 181: n=40, m=87, že najden
+... klicev SAT: 36000, čas: 461.1 s
+ponovitev 182: n=40, m=87, že najden
+ponovitev 183: n=40, m=87, že najden
+ponovitev 184: n=40, m=87, že najden
+ponovitev 185: n=40, m=87, že najden
+ponovitev 186: n=40, m=87, že najden
+... klicev SAT: 37000, čas: 474.6 s
+ponovitev 187: n=40, m=87, že najden
+ponovitev 188: n=40, m=87, že najden
+ponovitev 189: n=40, m=87, že najden
+ponovitev 190: n=40, m=87, že najden
+ponovitev 191: n=40, m=87, že najden
+ponovitev 192: n=40, m=87, že najden
+... klicev SAT: 38000, čas: 486.7 s
+ponovitev 193: n=40, m=87, že najden
+ponovitev 194: n=40, m=87, že najden
+ponovitev 195: n=40, m=87, že najden
+ponovitev 196: n=40, m=87, že najden
+ponovitev 197: n=40, m=87, že najden
+... klicev SAT: 39000, čas: 499.0 s
+ponovitev 198: n=40, m=87, že najden
+ponovitev 199: n=40, m=87, že najden
+ponovitev 200: n=40, m=87, že najden
+ponovitev 201: n=40, m=87, že najden
+ponovitev 202: n=40, m=87, že najden
+... klicev SAT: 40000, čas: 511.7 s
+ponovitev 203: n=40, m=87, že najden
+ponovitev 204: n=40, m=87, že najden
+ponovitev 205: n=40, m=87, že najden
+ponovitev 206: n=40, m=87, že najden
+ponovitev 207: n=40, m=87, že najden
+... klicev SAT: 41000, čas: 523.9 s
+ponovitev 208: n=40, m=87, že najden
+ponovitev 209: n=40, m=87, že najden
+ponovitev 210: n=40, m=87, že najden
+ponovitev 211: n=40, m=87, že najden
+ponovitev 212: n=40, m=87, že najden
+... klicev SAT: 42000, čas: 536.0 s
+ponovitev 213: n=40, m=87, že najden
+ponovitev 214: n=40, m=87, že najden
+ponovitev 215: n=40, m=87, že najden
+ponovitev 216: n=40, m=87, že najden
+ponovitev 217: n=40, m=87, že najden
+... klicev SAT: 43000, čas: 547.5 s
+ponovitev 218: n=40, m=87, že najden
+ponovitev 219: n=40, m=87, že najden
+ponovitev 220: n=40, m=87, že najden
+ponovitev 221: n=40, m=87, že najden
+ponovitev 222: n=40, m=87, že najden
+... klicev SAT: 44000, čas: 560.0 s
+ponovitev 223: n=40, m=87, že najden
+ponovitev 224: n=40, m=87, že najden
+ponovitev 225: n=40, m=87, že najden
+ponovitev 226: n=40, m=87, že najden
+ponovitev 227: n=40, m=87, že najden
+... klicev SAT: 45000, čas: 572.3 s
+ponovitev 228: n=40, m=87, že najden
+ponovitev 229: n=40, m=87, že najden
+ponovitev 230: n=40, m=87, že najden
+ponovitev 231: n=40, m=87, že najden
+ponovitev 232: n=40, m=87, že najden
+... klicev SAT: 46000, čas: 585.2 s
+ponovitev 233: n=40, m=87, že najden
+ponovitev 234: n=40, m=87, že najden
+ponovitev 235: n=40, m=87, že najden
+ponovitev 236: n=40, m=87, že najden
+ponovitev 237: n=40, m=87, že najden
+... klicev SAT: 47000, čas: 598.1 s
+ponovitev 238: n=40, m=87, že najden
+ponovitev 239: n=40, m=87, že najden
+ponovitev 240: n=40, m=87, že najden
+ponovitev 241: n=40, m=87, že najden
+ponovitev 242: n=40, m=87, že najden
+... klicev SAT: 48000, čas: 611.2 s
+ponovitev 243: n=40, m=87, že najden
+ponovitev 244: n=40, m=87, že najden
+ponovitev 245: n=40, m=87, že najden
+ponovitev 246: n=40, m=87, že najden
+ponovitev 247: n=40, m=87, že najden
+... klicev SAT: 49000, čas: 629.9 s
+ponovitev 248: n=40, m=87, že najden
+ponovitev 249: n=40, m=87, že najden
+ponovitev 250: n=40, m=87, že najden
+ponovitev 251: n=40, m=87, že najden
+ponovitev 252: n=40, m=87, že najden
+ponovitev 253: n=40, m=87, že najden
+... klicev SAT: 50000, čas: 643.6 s
+ponovitev 254: n=40, m=87, že najden
+ponovitev 255: n=40, m=87, že najden
+ponovitev 256: n=40, m=87, že najden
+ponovitev 257: n=40, m=87, že najden
+ponovitev 258: n=40, m=87, že najden
+... klicev SAT: 51000, čas: 656.3 s
+ponovitev 259: n=40, m=87, že najden
+ponovitev 260: n=40, m=87, že najden
+ponovitev 261: n=40, m=87, že najden
+ponovitev 262: n=40, m=87, že najden
+ponovitev 263: n=40, m=87, že najden
+... klicev SAT: 52000, čas: 669.2 s
+ponovitev 264: n=40, m=87, že najden
+ponovitev 265: n=40, m=87, že najden
+ponovitev 266: n=40, m=87, že najden
+ponovitev 267: n=40, m=87, že najden
+ponovitev 268: n=40, m=87, že najden
+... klicev SAT: 53000, čas: 682.5 s
+ponovitev 269: n=40, m=87, že najden
+ponovitev 270: n=40, m=87, že najden
+ponovitev 271: n=40, m=87, že najden
+ponovitev 272: n=40, m=87, že najden
+ponovitev 273: n=40, m=87, že najden
+... klicev SAT: 54000, čas: 695.3 s
+ponovitev 274: n=40, m=87, že najden
+ponovitev 275: n=40, m=87, že najden
+ponovitev 276: n=40, m=87, že najden
+ponovitev 277: n=40, m=87, že najden
+ponovitev 278: n=40, m=87, že najden
+... klicev SAT: 55000, čas: 707.9 s
+ponovitev 279: n=40, m=87, že najden
+ponovitev 280: n=40, m=87, že najden
+ponovitev 281: n=40, m=87, že najden
+ponovitev 282: n=40, m=87, že najden
+ponovitev 283: n=40, m=87, že najden
+... klicev SAT: 56000, čas: 720.7 s
+ponovitev 284: n=40, m=87, že najden
+ponovitev 285: n=40, m=87, že najden
+ponovitev 286: n=40, m=87, že najden
+ponovitev 287: n=40, m=87, že najden
+ponovitev 288: n=40, m=87, že najden
+... klicev SAT: 57000, čas: 732.9 s
+ponovitev 289: n=40, m=87, že najden
+ponovitev 290: n=40, m=87, že najden
+ponovitev 291: n=40, m=87, že najden
+ponovitev 292: n=40, m=87, že najden
+ponovitev 293: n=40, m=87, že najden
+... klicev SAT: 58000, čas: 745.4 s
+ponovitev 294: n=40, m=87, že najden
+ponovitev 295: n=40, m=87, že najden
+ponovitev 296: n=40, m=87, že najden
+ponovitev 297: n=40, m=87, že najden
+ponovitev 298: n=40, m=87, že najden
+... klicev SAT: 59000, čas: 757.5 s
+ponovitev 299: n=40, m=87, že najden
+ponovitev 300: n=40, m=87, že najden
+ponovitev 301: n=40, m=87, že najden
+ponovitev 302: n=40, m=87, že najden
+ponovitev 303: n=40, m=87, že najden
+ponovitev 304: n=40, m=87, že najden
+... klicev SAT: 60000, čas: 770.0 s
+ponovitev 305: n=40, m=87, že najden
+ponovitev 306: n=40, m=87, že najden
+ponovitev 307: n=40, m=87, že najden
+ponovitev 308: n=40, m=87, že najden
+ponovitev 309: n=40, m=87, že najden
+... klicev SAT: 61000, čas: 781.4 s
+ponovitev 310: n=40, m=87, že najden
+ponovitev 311: n=40, m=87, že najden
+ponovitev 312: n=40, m=87, že najden
+ponovitev 313: n=40, m=87, že najden
+... klicev SAT: 62000, čas: 794.0 s
+ponovitev 314: n=40, m=87, že najden
+ponovitev 315: n=40, m=87, že najden
+ponovitev 316: n=40, m=87, že najden
+ponovitev 317: n=40, m=87, že najden
+ponovitev 318: n=40, m=87, že najden
+... klicev SAT: 63000, čas: 806.1 s
+ponovitev 319: n=40, m=87, že najden
+ponovitev 320: n=40, m=87, že najden
+ponovitev 321: n=40, m=87, že najden
+ponovitev 322: n=40, m=87, že najden
+ponovitev 323: n=40, m=87, že najden
+... klicev SAT: 64000, čas: 818.7 s
+ponovitev 324: n=40, m=87, že najden
+ponovitev 325: n=40, m=87, že najden
+ponovitev 326: n=40, m=87, že najden
+ponovitev 327: n=40, m=87, že najden
+ponovitev 328: n=40, m=87, že najden
+... klicev SAT: 65000, čas: 831.7 s
+ponovitev 329: n=40, m=87, že najden
+ponovitev 330: n=40, m=87, že najden
+ponovitev 331: n=40, m=87, že najden
+ponovitev 332: n=40, m=87, že najden
+ponovitev 333: n=40, m=87, že najden
+ponovitev 334: n=40, m=87, že najden
+... klicev SAT: 66000, čas: 843.8 s
+ponovitev 335: n=40, m=87, že najden
+ponovitev 336: n=40, m=87, že najden
+ponovitev 337: n=40, m=87, že najden
+ponovitev 338: n=40, m=87, že najden
+... klicev SAT: 67000, čas: 856.7 s
+ponovitev 339: n=40, m=87, že najden
+ponovitev 340: n=40, m=87, že najden
+ponovitev 341: n=40, m=87, že najden
+ponovitev 342: n=40, m=87, že najden
+ponovitev 343: n=40, m=87, že najden
+ponovitev 344: n=40, m=87, že najden
+... klicev SAT: 68000, čas: 869.9 s
+ponovitev 345: n=40, m=87, že najden
+ponovitev 346: n=40, m=87, že najden
+ponovitev 347: n=40, m=87, že najden
+ponovitev 348: n=40, m=87, že najden
+ponovitev 349: n=40, m=87, že najden
+... klicev SAT: 69000, čas: 882.6 s
+ponovitev 350: n=40, m=87, že najden
+ponovitev 351: n=40, m=87, že najden
+ponovitev 352: n=40, m=87, že najden
+ponovitev 353: n=40, m=87, že najden
+... klicev SAT: 70000, čas: 898.3 s
+ponovitev 354: n=40, m=87, že najden
+ponovitev 355: n=40, m=87, že najden
+ponovitev 356: n=40, m=87, že najden
+ponovitev 357: n=40, m=87, že najden
+ponovitev 358: n=40, m=87, že najden
+... klicev SAT: 71000, čas: 916.7 s
+ponovitev 359: n=40, m=87, že najden
+ponovitev 360: n=40, m=87, že najden
+ponovitev 361: n=40, m=87, že najden
+ponovitev 362: n=40, m=87, že najden
+ponovitev 363: n=40, m=87, že najden
+... klicev SAT: 72000, čas: 939.7 s
+ponovitev 364: n=40, m=87, že najden
+ponovitev 365: n=40, m=87, že najden
+ponovitev 366: n=40, m=87, že najden
+ponovitev 367: n=40, m=87, že najden
+ponovitev 368: n=40, m=87, že najden
+... klicev SAT: 73000, čas: 966.2 s
+ponovitev 369: n=40, m=87, že najden
+ponovitev 370: n=40, m=87, že najden
+ponovitev 371: n=40, m=87, že najden
+ponovitev 372: n=40, m=87, že najden
+ponovitev 373: n=40, m=87, že najden
+ponovitev 374: n=40, m=87, že najden
+... klicev SAT: 74000, čas: 981.1 s
+ponovitev 375: n=40, m=87, že najden
+ponovitev 376: n=40, m=87, že najden
+ponovitev 377: n=40, m=87, že najden
+ponovitev 378: n=40, m=87, že najden
+ponovitev 379: n=40, m=87, že najden
+... klicev SAT: 75000, čas: 995.0 s
+ponovitev 380: n=40, m=87, že najden
+ponovitev 381: n=40, m=87, že najden
+ponovitev 382: n=40, m=87, že najden
+ponovitev 383: n=40, m=87, že najden
+ponovitev 384: n=40, m=87, že najden
+... klicev SAT: 76000, čas: 1015.2 s
+ponovitev 385: n=40, m=87, že najden
+ponovitev 386: n=40, m=87, že najden
+ponovitev 387: n=40, m=87, že najden
+ponovitev 388: n=40, m=87, že najden
+... klicev SAT: 77000, čas: 1030.7 s
+ponovitev 389: n=40, m=87, že najden
+ponovitev 390: n=40, m=87, že najden
+ponovitev 391: n=40, m=87, že najden
+ponovitev 392: n=40, m=87, že najden
+ponovitev 393: n=40, m=87, že najden
+ponovitev 394: n=40, m=87, že najden
+... klicev SAT: 78000, čas: 1045.9 s
+ponovitev 395: n=40, m=87, že najden
+ponovitev 396: n=40, m=87, že najden
+ponovitev 397: n=40, m=87, že najden
+ponovitev 398: n=40, m=87, že najden
+ponovitev 399: n=40, m=87, že najden
+... klicev SAT: 79000, čas: 1066.5 s
+ponovitev 400: n=40, m=87, že najden
+ponovitev 401: n=40, m=87, že najden
+ponovitev 402: n=40, m=87, že najden
+ponovitev 403: n=40, m=87, že najden
+ponovitev 404: n=40, m=87, že najden
+ponovitev 405: n=40, m=87, že najden
+... klicev SAT: 80000, čas: 1084.6 s
+ponovitev 406: n=40, m=87, že najden
+ponovitev 407: n=40, m=87, že najden
+ponovitev 408: n=40, m=87, že najden
+ponovitev 409: n=40, m=87, že najden
+ponovitev 410: n=40, m=87, že najden
+... klicev SAT: 81000, čas: 1098.6 s
+ponovitev 411: n=40, m=87, že najden
+ponovitev 412: n=40, m=87, že najden
+ponovitev 413: n=40, m=87, že najden
+ponovitev 414: n=40, m=87, že najden
+ponovitev 415: n=40, m=87, že najden
+... klicev SAT: 82000, čas: 1113.1 s
+ponovitev 416: n=40, m=87, že najden
+ponovitev 417: n=40, m=87, že najden
+ponovitev 418: n=40, m=87, že najden
+ponovitev 419: n=40, m=87, že najden
+ponovitev 420: n=40, m=87, že najden
+ponovitev 421: n=40, m=87, že najden
+... klicev SAT: 83000, čas: 1127.6 s
+ponovitev 422: n=40, m=87, že najden
+ponovitev 423: n=40, m=87, že najden
+ponovitev 424: n=40, m=87, že najden
+ponovitev 425: n=40, m=87, že najden
+ponovitev 426: n=40, m=87, že najden
+... klicev SAT: 84000, čas: 1144.0 s
+ponovitev 427: n=40, m=87, že najden
+ponovitev 428: n=40, m=87, že najden
+ponovitev 429: n=40, m=87, že najden
+ponovitev 430: n=40, m=87, že najden
+ponovitev 431: n=40, m=87, že najden
+... klicev SAT: 85000, čas: 1157.7 s
+ponovitev 432: n=40, m=87, že najden
+ponovitev 433: n=40, m=87, že najden
+ponovitev 434: n=40, m=87, že najden
+ponovitev 435: n=40, m=87, že najden
+ponovitev 436: n=40, m=87, že najden
+... klicev SAT: 86000, čas: 1174.2 s
+ponovitev 437: n=40, m=87, že najden
+ponovitev 438: n=40, m=87, že najden
+ponovitev 439: n=40, m=87, že najden
+ponovitev 440: n=40, m=87, že najden
+ponovitev 441: n=40, m=87, že najden
+ponovitev 442: n=40, m=87, že najden
+... klicev SAT: 87000, čas: 1188.5 s
+ponovitev 443: n=40, m=87, že najden
+ponovitev 444: n=40, m=87, že najden
+ponovitev 445: n=40, m=87, že najden
+ponovitev 446: n=40, m=87, že najden
+ponovitev 447: n=40, m=87, že najden
+... klicev SAT: 88000, čas: 1201.2 s
+ponovitev 448: n=40, m=87, že najden
+ponovitev 449: n=40, m=87, že najden
+ponovitev 450: n=40, m=87, že najden
+ponovitev 451: n=40, m=87, že najden
+ponovitev 452: n=40, m=87, že najden
+... klicev SAT: 89000, čas: 1215.2 s
+ponovitev 453: n=40, m=87, že najden
+ponovitev 454: n=40, m=87, že najden
+ponovitev 455: n=40, m=87, že najden
+ponovitev 456: n=40, m=87, že najden
+ponovitev 457: n=40, m=87, že najden
+... klicev SAT: 90000, čas: 1230.8 s
+ponovitev 458: n=40, m=87, že najden
+ponovitev 459: n=40, m=87, že najden
+ponovitev 460: n=40, m=87, že najden
+ponovitev 461: n=40, m=87, že najden
+ponovitev 462: n=40, m=87, že najden
+... klicev SAT: 91000, čas: 1245.5 s
+ponovitev 463: n=40, m=87, že najden
+ponovitev 464: n=40, m=87, že najden
+ponovitev 465: n=40, m=87, že najden
+ponovitev 466: n=40, m=87, že najden
+ponovitev 467: n=40, m=87, že najden
+ponovitev 468: n=40, m=87, že najden
+... klicev SAT: 92000, čas: 1266.7 s
+ponovitev 469: n=40, m=87, že najden
+ponovitev 470: n=40, m=87, že najden
+ponovitev 471: n=40, m=87, že najden
+ponovitev 472: n=40, m=87, že najden
+ponovitev 473: n=40, m=87, že najden
+... klicev SAT: 93000, čas: 1279.9 s
+ponovitev 474: n=40, m=87, že najden
+ponovitev 475: n=40, m=87, že najden
+ponovitev 476: n=40, m=87, že najden
+ponovitev 477: n=40, m=87, že najden
+ponovitev 478: n=40, m=87, že najden
+... klicev SAT: 94000, čas: 1293.5 s
+ponovitev 479: n=40, m=87, že najden
+ponovitev 480: n=40, m=87, že najden
+ponovitev 481: n=40, m=87, že najden
+ponovitev 482: n=40, m=87, že najden
+ponovitev 483: n=40, m=87, že najden
+... klicev SAT: 95000, čas: 1311.2 s
+ponovitev 484: n=40, m=87, že najden
+ponovitev 485: n=40, m=87, že najden
+ponovitev 486: n=40, m=87, že najden
+ponovitev 487: n=40, m=87, že najden
+ponovitev 488: n=40, m=87, že najden
+... klicev SAT: 96000, čas: 1328.3 s
+ponovitev 489: n=40, m=87, že najden
+ponovitev 490: n=40, m=87, že najden
+ponovitev 491: n=40, m=87, že najden
+ponovitev 492: n=40, m=87, že najden
+ponovitev 493: n=40, m=87, že najden
+... klicev SAT: 97000, čas: 1341.4 s
+ponovitev 494: n=40, m=87, že najden
+ponovitev 495: n=40, m=87, že najden
+ponovitev 496: n=40, m=87, že najden
+ponovitev 497: n=40, m=87, že najden
+ponovitev 498: n=40, m=87, že najden
+ponovitev 499: n=40, m=87, že najden
+... klicev SAT: 98000, čas: 1353.9 s
+ponovitev 500: n=40, m=87, že najden
+MINIMUM 1: n=40, m=87, graph6=g~aKMU?_K?sD_?_?o?L?D_?A??K??K_?T???O??I???k??DO???O???g???J???DO???@????I????I_???S_????G????H?????e????DG?????G?????c?????H_????D
+  odstranjena vozlišča: [4, 5, 6, 7, 24, 25, 26, 27, 40, 41, 42, 43]
+  odstranjene povezave (med preostalimi vozlišči): []
+  sosednosti: {49: [50, 48, 2], 20: [0, 23, 21], 29: [30, 28, 1], 34: [35, 33, 1], 51: [3, 50, 48, 2], 38: [39, 37, 1], 50: [49, 51, 2], 22: [0, 23, 21], 17: [0, 18, 16], 10: [0, 11, 9], 2: [49, 35, 0, 44, 31, 51, 45, 50, 3, 48, 47, 1, 15, 46, 19], 47: [44, 3, 2, 46], 16: [0, 17, 19], 23: [0, 20, 3, 22], 21: [0, 20, 22], 46: [45, 2, 47], 0: [20, 11, 13, 12, 18, 3, 14, 22, 8, 17, 10, 9, 2, 16, 23, 1, 21, 15, 19], 44: [45, 2, 47], 31: [30, 28, 2, 1], 13: [0, 12, 14], 45: [44, 2, 46], 18: [0, 17, 19], 3: [0, 51, 39, 2, 47, 23, 1], 8: [0, 11, 9], 48: [49, 51, 2], 9: [0, 8, 10], 36: [39, 37, 1], 14: [0, 13, 15], 37: [38, 36, 1], 33: [34, 32, 1], 1: [0, 35, 30, 29, 31, 11, 34, 32, 38, 39, 3, 28, 2, 36, 37, 33], 15: [0, 12, 14, 2], 19: [0, 18, 2, 16], 35: [34, 32, 2, 1], 30: [29, 31, 1], 11: [0, 8, 10, 1], 32: [35, 33, 1], 12: [0, 13, 15], 39: [38, 3, 36, 1], 28: [29, 31, 1]}
+MINIMUM 2: n=40, m=87, graph6=g~aKMU?_K?sD_?_?o?K_D_?A??K??K_?T???O??I???k??DO???O???g???I_??DO???@????I????I_???S_????G????H?????e????DG?????G?????c?????H_????D
+  odstranjena vozlišča: [4, 5, 6, 7, 12, 13, 14, 15, 28, 29, 30, 31]
+  odstranjene povezave (med preostalimi vozlišči): []
+  sosednosti: {10: [9, 11, 0], 48: [51, 49, 2], 8: [9, 11, 0], 1: [38, 42, 43, 32, 40, 34, 33, 35, 11, 37, 36, 3, 39, 2, 41, 0], 9: [10, 8, 0], 35: [32, 1, 34, 2], 25: [24, 26, 0], 3: [43, 1, 51, 23, 47, 27, 39, 2, 0], 46: [47, 2, 45], 23: [22, 3, 20, 0], 21: [22, 20, 0], 49: [48, 50, 2], 39: [38, 1, 3, 36], 2: [48, 19, 1, 35, 44, 3, 46, 51, 47, 49, 50, 45, 0], 26: [25, 27, 0], 0: [10, 19, 8, 1, 16, 9, 24, 11, 22, 25, 3, 18, 23, 17, 21, 27, 2, 26, 20], 42: [43, 1, 41], 19: [16, 18, 2, 0], 40: [43, 1, 41], 16: [19, 17, 0], 24: [25, 27, 0], 22: [23, 21, 0], 44: [47, 2, 45], 36: [1, 37, 39], 51: [48, 3, 50, 2], 17: [16, 18, 0], 47: [44, 3, 46, 2], 27: [24, 3, 26, 0], 18: [19, 17, 0], 50: [51, 49, 2], 45: [44, 46, 2], 20: [23, 21, 0], 41: [42, 40, 1], 38: [1, 37, 39], 43: [42, 40, 1, 3], 32: [1, 33, 35], 34: [1, 33, 35], 33: [32, 1, 34], 11: [10, 8, 1, 0], 37: [38, 1, 36]}
+MINIMUM 3: n=40, m=87, graph6=g~aKMU?_K?wD_?_?o?L?D_?A??K??L??U???_??K???q??D_???_???o???K_??DO???@????I????J????T?????O????I?????i????DG?????G?????c?????H_????D
+  odstranjena vozlišča: [28, 29, 30, 31, 36, 37, 38, 39, 44, 45, 46, 47]
+  odstranjene povezave (med preostalimi vozlišči): []
+  sosednosti: {4: [5, 7, 0], 34: [33, 1, 35], 33: [34, 1, 32], 3: [43, 1, 51, 27, 23, 0, 2], 41: [1, 40, 42], 22: [21, 23, 0], 32: [33, 1, 35], 27: [3, 24, 26, 0], 23: [3, 22, 20, 0], 5: [4, 6, 0], 10: [9, 11, 0], 0: [4, 15, 21, 19, 1, 3, 24, 13, 26, 9, 22, 11, 6, 20, 27, 8, 16, 23, 5, 7, 10, 18, 2, 17, 25, 14, 12], 35: [34, 1, 32, 2], 17: [16, 18, 0], 42: [43, 1, 41], 49: [50, 48, 2], 43: [1, 3, 40, 42], 19: [16, 18, 0, 2], 51: [3, 50, 48, 2], 13: [0, 14, 12], 9: [8, 10, 0], 11: [1, 8, 10, 0], 20: [21, 23, 0], 8: [9, 11, 0], 48: [51, 2, 49], 7: [4, 1, 6, 0], 18: [19, 0, 17], 2: [15, 19, 51, 1, 3, 50, 48, 0, 35, 49], 40: [43, 1, 41], 25: [24, 26, 0], 14: [15, 13, 0], 12: [15, 13, 0], 15: [0, 2, 14, 12], 21: [22, 20, 0], 16: [19, 0, 17], 1: [43, 34, 33, 3, 41, 11, 32, 7, 0, 2, 35, 40, 42], 24: [27, 0, 25], 26: [27, 0, 25], 50: [51, 2, 49], 6: [5, 7, 0]}
+MINIMUM 4: n=40, m=87, graph6=g~aKMU?_K?sD_?_?o?L?D_?A??K??K_?U???_??K???q??DO???O???g???J???DO???@????I????I_???S_????G????H?????e????DG?????G?????c?????H_????D
+  odstranjena vozlišča: [4, 5, 6, 7, 28, 29, 30, 31, 40, 41, 42, 43]
+  odstranjene povezave (med preostalimi vozlišči): []
+  sosednosti: {26: [0, 25, 27], 20: [21, 0, 23], 0: [26, 21, 10, 20, 25, 15, 14, 12, 9, 18, 19, 2, 13, 23, 1, 8, 11, 17, 16, 22, 24, 3, 27], 38: [1, 37, 39], 48: [51, 2, 49], 18: [0, 19, 17], 32: [33, 1, 35], 23: [20, 0, 22, 3], 34: [33, 1, 35], 8: [0, 9, 11], 39: [38, 1, 36, 3], 35: [32, 2, 1, 34], 11: [10, 0, 1, 8], 16: [0, 19, 17], 3: [0, 47, 51, 2, 23, 1, 39, 27], 50: [51, 2, 49], 21: [20, 0, 22], 45: [2, 46, 44], 15: [0, 14, 12, 2], 47: [2, 46, 44, 3], 9: [10, 0, 8], 19: [0, 18, 2, 16], 13: [0, 14, 12], 1: [33, 0, 38, 32, 2, 34, 37, 39, 35, 36, 11, 3], 46: [45, 47, 2], 37: [38, 1, 36], 44: [45, 47, 2], 36: [1, 37, 39], 17: [0, 18, 16], 22: [21, 0, 23], 24: [0, 25, 27], 27: [26, 0, 3, 24], 10: [0, 9, 11], 33: [32, 1, 34], 25: [26, 0, 24], 14: [0, 15, 13], 12: [0, 15, 13], 51: [48, 2, 3, 50], 2: [45, 0, 15, 47, 48, 19, 51, 1, 49, 46, 44, 35, 3, 50], 49: [48, 2, 50]}
+MINIMUM 5: n=40, m=87, graph6=g~aKMU?_K?wD_?_?o?L?D_?A??K??L??U???_??K???q??DO???O???g???J???DO???@????I????J????T?????O????I?????i????DG?????G?????c?????H_????D
+  odstranjena vozlišča: [20, 21, 22, 23, 36, 37, 38, 39, 44, 45, 46, 47]
+  odstranjene povezave (med preostalimi vozlišči): []
+  sosednosti: {25: [0, 24, 26], 0: [25, 14, 15, 9, 8, 17, 3, 13, 24, 16, 26, 1, 10, 18, 11, 4, 7, 12, 2, 19, 6, 5, 27], 43: [3, 42, 40, 1], 13: [14, 0, 12], 16: [0, 17, 19], 31: [28, 1, 2, 30], 1: [28, 0, 43, 3, 42, 40, 31, 29, 11, 41, 35, 7, 33, 2, 34, 32, 30], 11: [0, 8, 1, 10], 51: [3, 48, 2, 50], 4: [0, 7, 5], 33: [1, 34, 32], 2: [0, 15, 3, 31, 1, 35, 51, 48, 50, 19, 49], 19: [0, 16, 18, 2], 34: [1, 35, 33], 30: [31, 29, 1], 27: [0, 3, 24, 26], 28: [31, 29, 1], 9: [0, 8, 10], 8: [0, 9, 11], 42: [43, 1, 41], 40: [43, 1, 41], 29: [28, 1, 30], 18: [0, 17, 19], 41: [42, 40, 1], 48: [51, 2, 49], 7: [0, 1, 4, 6], 12: [0, 15, 13], 50: [51, 2, 49], 6: [0, 7, 5], 32: [1, 35, 33], 5: [0, 4, 6], 49: [48, 2, 50], 14: [0, 15, 13], 15: [14, 0, 12, 2], 17: [0, 16, 18], 3: [0, 43, 1, 51, 2, 27], 24: [25, 0, 27], 26: [25, 0, 27], 35: [1, 2, 34, 32], 10: [0, 9, 11]}
+MINIMUM 6: n=40, m=87, graph6=g~aKMU?_K?sD_?_?o?K_DO?@??I??J??T???O??I???k??DO???O???g???I_??DO???@????I????I_???S_????G????H?????e????DG?????G?????c?????H_????D
+  odstranjena vozlišča: [4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23]
+  odstranjene povezave (med preostalimi vozlišči): []
+  sosednosti: {14: [0, 15, 13], 40: [41, 1, 43], 0: [14, 2, 15, 27, 10, 1, 11, 25, 26, 9, 12, 8, 13, 24, 3], 27: [0, 26, 24, 3], 29: [1, 30, 28], 1: [2, 32, 40, 31, 0, 41, 37, 29, 34, 33, 11, 30, 35, 39, 38, 42, 36, 43, 3, 28], 30: [31, 29, 1], 35: [2, 32, 1, 34], 39: [1, 38, 36, 3], 51: [2, 50, 3, 48], 38: [37, 1, 39], 8: [0, 11, 9], 42: [41, 1, 43], 24: [0, 27, 25], 3: [2, 0, 27, 47, 1, 39, 51, 43], 48: [2, 51, 49], 32: [1, 33, 35], 31: [2, 1, 30, 28], 15: [14, 2, 0, 12], 50: [2, 51, 49], 47: [2, 46, 44, 3], 34: [1, 33, 35], 44: [2, 47, 45], 26: [0, 27, 25], 9: [0, 10, 8], 49: [2, 50, 48], 12: [0, 15, 13], 13: [14, 0, 12], 36: [37, 1, 39], 43: [40, 1, 42, 3], 45: [2, 46, 44], 28: [31, 29, 1], 2: [31, 46, 0, 15, 50, 47, 1, 44, 35, 51, 49, 3, 45, 48], 46: [2, 47, 45], 41: [40, 1, 42], 37: [1, 38, 36], 10: [0, 11, 9], 33: [32, 1, 34], 11: [0, 10, 1, 8], 25: [0, 26, 24]}
+MINIMUM 7: n=40, m=87, graph6=g~aKMU?_K?wD_?_?o?L?D_?A??K??K_?T???O??I???k??DO???O???g???J???DO???@????I????I_???T?????O????I?????i????DG?????G?????c?????H_????D
+  odstranjena vozlišča: [12, 13, 14, 15, 24, 25, 26, 27, 44, 45, 46, 47]
+  odstranjene povezave (med preostalimi vozlišči): []
+  sosednosti: {40: [43, 41, 1], 30: [31, 29, 1], 36: [39, 1, 37], 33: [34, 32, 1], 17: [0, 18, 16], 0: [4, 20, 5, 2, 17, 9, 18, 3, 23, 11, 21, 8, 19, 10, 7, 16, 1, 6, 22], 38: [39, 1, 37], 42: [43, 41, 1], 23: [20, 0, 3, 22], 11: [0, 8, 10, 1], 21: [20, 0, 22], 19: [2, 0, 18, 16], 10: [0, 9, 11], 49: [48, 2, 50], 37: [36, 38, 1], 22: [0, 23, 21], 35: [2, 34, 32, 1], 43: [40, 42, 3, 1], 39: [36, 38, 3, 1], 2: [35, 48, 0, 50, 31, 3, 51, 19, 49, 1], 28: [31, 29, 1], 50: [2, 51, 49], 9: [0, 8, 10], 3: [43, 39, 2, 0, 23, 51, 1], 51: [48, 2, 50, 3], 29: [30, 28, 1], 8: [0, 9, 11], 41: [40, 42, 1], 7: [4, 0, 1, 6], 16: [17, 0, 19], 1: [40, 35, 30, 43, 36, 39, 33, 2, 28, 34, 0, 32, 38, 31, 42, 3, 11, 29, 41, 7, 37], 6: [5, 0, 7], 48: [2, 51, 49], 4: [5, 0, 7], 20: [0, 23, 21], 5: [4, 0, 6], 34: [35, 33, 1], 31: [30, 2, 28, 1], 32: [35, 33, 1], 18: [17, 0, 19]}
+MINIMUM 8: n=40, m=87, graph6=g~aKMU?_K?wD_?_?o?L?D_?A??K??K_?U???_??K???q??DO???O???g???J???DO???@????I????I_???T?????O????I?????i????DG?????G?????c?????H_????D
+  odstranjena vozlišča: [12, 13, 14, 15, 32, 33, 34, 35, 44, 45, 46, 47]
+  odstranjene povezave (med preostalimi vozlišči): []
+  sosednosti: {5: [0, 4, 6], 49: [2, 50, 48], 39: [36, 38, 1, 3], 2: [19, 49, 50, 0, 1, 31, 48, 3, 51], 38: [39, 37, 1], 16: [19, 17, 0], 0: [5, 19, 17, 8, 2, 24, 7, 16, 27, 21, 1, 20, 4, 22, 18, 3, 11, 23, 26, 6, 25, 9, 10], 48: [49, 2, 51], 4: [5, 7, 0], 41: [1, 42, 40], 18: [19, 17, 0], 11: [8, 0, 1, 10], 26: [27, 0, 25], 6: [5, 7, 0], 9: [8, 0, 10], 10: [0, 11, 9], 19: [2, 16, 0, 18], 17: [16, 0, 18], 8: [0, 11, 9], 50: [49, 2, 51], 37: [36, 38, 1], 21: [0, 20, 22], 31: [30, 28, 2, 1], 43: [1, 42, 3, 40], 42: [1, 43, 41], 22: [21, 0, 23], 3: [39, 2, 27, 0, 1, 43, 23, 51], 23: [0, 20, 22, 3], 40: [1, 43, 41], 25: [24, 0, 26], 29: [30, 28, 1], 51: [2, 50, 48, 3], 30: [31, 1, 29], 36: [39, 37, 1], 28: [31, 1, 29], 24: [27, 0, 25], 7: [0, 1, 4, 6], 27: [24, 0, 3, 26], 1: [30, 36, 39, 28, 2, 38, 37, 7, 0, 31, 43, 42, 41, 3, 11, 40, 29], 20: [21, 0, 23]}
+KONEC: najdenih minimumov=8, popolno=False, klicev SAT=98180, čas=1356.3 s
+Velikosti minimumov (n, m): število
+  n=40, m=87: 8
+Pregled NI popoln: seznam minimumov morda ni popoln.
+----- END -----
