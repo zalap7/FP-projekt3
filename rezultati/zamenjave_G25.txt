@@ -1,0 +1,39 @@
+----- START -----
+kandidatov: 12727, cas=107.7 s
+R=[1]: meja=5, preizkusov=11628, najdenih skupaj=0, cas=111.2 s
+R=[2]: meja=5, preizkusov=11628, najdenih skupaj=0, cas=180.2 s
+R=[3]: meja=5, preizkusov=11628, najdenih skupaj=0, cas=183.8 s
+R=[4]: meja=4, preizkusov=1212, najdenih skupaj=0, cas=185.3 s
+R=[5]: meja=2, preizkusov=36, najdenih skupaj=0, cas=185.3 s
+R=[1, 2]: meja=10, preizkusov=221352, najdenih skupaj=0, cas=390.4 s
+R=[1, 3]: meja=10, preizkusov=221352, najdenih skupaj=0, cas=510.6 s
+R=[1, 4]: meja=9, preizkusov=221352, najdenih skupaj=0, cas=748.8 s
+R=[1, 5]: meja=7, preizkusov=221352, najdenih skupaj=0, cas=1093.4 s
+R=[2, 3]: meja=10, preizkusov=221352, najdenih skupaj=0, cas=1225.6 s
+R=[2, 4]: meja=9, preizkusov=221352, najdenih skupaj=0, cas=1363.7 s
+R=[2, 5]: meja=7, preizkusov=221352, najdenih skupaj=0, cas=2146.3 s
+R=[3, 4]: meja=9, preizkusov=221352, najdenih skupaj=0, cas=2306.6 s
+R=[3, 5]: meja=7, preizkusov=221352, najdenih skupaj=0, cas=2484.0 s
+NAJDEN: n=24, m=54, odstranjeni gadgeti [4, 5], nov gadget notranjih=5 na [2, 3, 1], graph6=W~`EERMg@?C?_CgFW?A??o?A??e?@q??@???K??B??BM??B
+NAJDEN: n=24, m=55, odstranjeni gadgeti [4, 5], nov gadget notranjih=5 na [1, 2, 3], graph6=W~`EERMg@?C?_CgFW?A??o?A??e?@q??@_??K??B_??k??L
+R=[4, 5]: meja=6, preizkusov=146184, najdenih skupaj=2, cas=2868.4 s
+R=[1, 2, 3]: meja=15, preizkusov=221352, najdenih skupaj=2, cas=3163.8 s
+R=[1, 2, 4]: meja=14, preizkusov=221352, najdenih skupaj=2, cas=3171.6 s
+R=[1, 2, 5]: meja=12, preizkusov=221352, najdenih skupaj=2, cas=3374.9 s
+R=[1, 3, 4]: meja=14, preizkusov=221352, najdenih skupaj=2, cas=3443.5 s
+R=[1, 3, 5]: meja=12, preizkusov=221352, najdenih skupaj=2, cas=3480.0 s
+R=[1, 4, 5]: meja=11, preizkusov=221352, najdenih skupaj=2, cas=4046.6 s
+R=[2, 3, 4]: meja=14, preizkusov=221352, najdenih skupaj=2, cas=4053.1 s
+R=[2, 3, 5]: meja=12, preizkusov=221352, najdenih skupaj=2, cas=4301.4 s
+R=[2, 4, 5]: meja=11, preizkusov=221352, najdenih skupaj=2, cas=4551.0 s
+R=[3, 4, 5]: meja=11, preizkusov=221352, najdenih skupaj=2, cas=5322.3 s
+R=[1, 2, 3, 4]: meja=19, preizkusov=221352, najdenih skupaj=2, cas=5369.4 s
+R=[1, 2, 3, 5]: meja=17, preizkusov=221352, najdenih skupaj=2, cas=5492.3 s
+R=[1, 2, 4, 5]: meja=16, preizkusov=221352, najdenih skupaj=2, cas=5721.6 s
+R=[1, 3, 4, 5]: meja=16, preizkusov=221352, najdenih skupaj=2, cas=5974.7 s
+R=[2, 3, 4, 5]: meja=16, preizkusov=221352, najdenih skupaj=2, cas=6290.3 s
+R=[1, 2, 3, 4, 5]: meja=21, preizkusov=221352, najdenih skupaj=2, cas=6311.8 s
+
+Razlicnih najdenih grafov: 2
+Cas: 6311.8 s
+----- END -----

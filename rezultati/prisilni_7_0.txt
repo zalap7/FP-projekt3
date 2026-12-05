@@ -1,0 +1,10 @@
+----- START -----
+notranjih=7, del 0/3
+test: dvojni gadget (8 notranjih) je prisilen po obeh metodah
+  pregledanih grafov: 20000, cas=589 s
+  pregledanih grafov: 40000, cas=893 s
+  pregledanih grafov: 60000, cas=1024 s
+
+Pregledanih grafov: 70554, prisilnih (x, y): 0, razlicnih prisilnih gadgetov: 0
+Cas: 1037.9 s
+----- END -----
