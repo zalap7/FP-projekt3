@@ -13,6 +13,8 @@ Tu so zbrani rezultati in ugotovitve.
 | G52 (52, 114) | nakljucno, 500 ponovitev (seme 2) | – | ne | 8 | vsi (40, 87) | 98180 | 1356 s | `krcenje_G52_nakljucno_500.txt` |
 | G52 (52, 114) | lokalni | 200000 | ne | 1 | (40, 87) | 200000 | 2821 s | `krcenje_G52_lokalni_200k.txt` |
 | G25 (25, 55) | inkluzijski | 10000 | ne | 0 | – | 9985 | 84,5 s | `krcenje_G25_inkluzijski.txt` |
+| G52 (52, 114) | nakljucno, 5000 ponovitev (seme 3) | – | ne | 8 | vsi (40, 87) | 971770 | 3,6 h | `krcenje_G52_nakljucno_5000.txt` |
+| G52 (52, 114) | lokalni | 1500000 | ne | 1 | (40, 87) | 1500000 | 5,6 h | `krcenje_G52_lokalni_1500k.txt` |
 
 ## Ugotovitve
 
@@ -55,6 +57,18 @@ po dva za vsako povezavo K4 v vrstnem redu (0,1), (0,2), (0,3), (1,2), (1,3), (2
 - Sklep: z veliko verjetnostjo so vsi lokalni minimumi G52 velikosti (40, 87), kar je daleč
   nad 25 vozlišči. Krčenje G52 ne da manjšega protiprimera od G25. To ni dokaz, ampak
   empirična ugotovitev na podlagi 550 naključnih krčenj.
+
+### G52 (nočna zagona)
+
+- 5000 naključnih krčenj (seme 3, 3,6 ure): vseh 5000 se je končalo pri (40, 87), spet natanko
+  istih 8 razredov izomorfnosti. Skupaj je bilo izvedenih 5550 naključnih krčenj in vsa so dala
+  enega od teh 8 grafov.
+- Lokalni pregled z mejo 1500000 (5,6 ure): našel je en sam minimum (40, 87), enak kot pri meji
+  200000, in ni bil popoln. Pregled v globino se zadrži v enem delu prostora, ki ima več kot
+  1,5 milijona različnih protiprimerov, zato popoln pregled lokalnih minimumov G52 v razumnem
+  času ni izvedljiv.
+- Sklep ostaja: vsi najdeni lokalni minimumi G52 imajo 40 vozlišč in 87 povezav. Empirično (5550
+  naključnih krčenj) je zelo verjetno, da so to vsi, a dokaza nimamo.
 
 ### G25 (inkluzijski pregled z mejo 10000)
 
