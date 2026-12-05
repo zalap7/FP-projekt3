@@ -45,15 +45,17 @@ def prisilni_pari(H, C):
     n = H.order()
     O = (C[:, :, None] == np.arange(K)).astype(np.int16)
     A = H.adjacency_matrix(vertices=list(range(n))).numpy().astype(np.int16)
+    # counts[k, v, c] = število vozlišč barve c v N[v] pri k-tem barvanju (kot v profil)
     counts = np.einsum("vu,kuc->kvc", A + np.eye(n, dtype=np.int16), O)
     slabo = ~(counts == 1).any(axis=2)          # slabo[k, v]: v nima edinstvene barve
-    st_slabih = slabo.sum(axis=1)
+    st_slabih = slabo.sum(axis=1)               # število slabih vozlišč pri k-tem barvanju
     # sproščen pogoj, če v N[v] dodamo še eno vozlišče barve c(v)
     sprosceno = ((counts + O) <= 1).any(axis=2)
     pari = []
     for x, y in combinations(range(n), 2):
         if A[x, y]:
             continue
+        # vsa vozlišča razen x in y so dobra
         ostali_dobri = st_slabih - slabo[:, x] - slabo[:, y] == 0
         if not (ostali_dobri & (C[:, x] == C[:, y]) & sprosceno[:, x] & sprosceno[:, y]).any():
             pari.append((x, y))

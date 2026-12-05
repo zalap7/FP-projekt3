@@ -50,6 +50,7 @@ def gadgeti(t, notranjih):
     """
     n = t + notranjih
     videni = set()
+    # ravninski graf na n vozliščih ima največ 3n - 6 povezav
     for H in graphs.nauty_geng(f"-c {n} 0:{3 * n - 6}"):
         if not H.is_planar():
             continue
@@ -61,6 +62,7 @@ def gadgeti(t, notranjih):
             if not R.is_connected():
                 continue
             notranja = [v for v in H if v not in T]
+            # kanonična oznaka, ki ohrani množico priključkov: izomorfni gadgeti dobijo isti ključ
             C = H.canonical_label(partition=[list(T), notranja])
             kljuc = C.graph6_string()
             if kljuc in videni or not je_ravninski_s_K4(H, T):
@@ -83,12 +85,16 @@ def profil(H, t):
     n = H.order()
     if n not in _BARVANJA:
         _BARVANJA[n] = np.array(list(product(range(K), repeat=n)), dtype=np.int8)
-    C = _BARVANJA[n]
+    C = _BARVANJA[n]  # C[k] je k-to barvanje (vrstica barv vozlišč)
     O = (C[:, :, None] == np.arange(K)).astype(np.int16)  # O[k, u, c] = [u ima barvo c]
     A = H.adjacency_matrix(vertices=list(range(n))).numpy().astype(np.int16)
+    # counts[k, v, c] = število vozlišč barve c v N[v]; A + I je matrika zaprtih okolic
     counts = np.einsum("vu,kuc->kvc", A + np.eye(n, dtype=np.int16), O)
+    # dobro[k]: pri k-tem barvanju ima vsako notranje vozlišče (indeksi t, t+1, ...) neko barvo natanko enkrat
     dobro = (counts[:, t:, :] == 1).any(axis=2).all(axis=1)
+    # prispevki[k, i, c] = število notranjih sosedov priključka i z barvo c, omejeno z 2
     prispevki = np.minimum(2, np.einsum("iu,kuc->kic", A[:t, t:], O[:, t:, :]))
+    # vnos profila zapišemo kot število v bazi 3: najprej barve priključkov, nato prispevki
     stevke = np.concatenate([C[:, :t], prispevki.reshape(len(C), t * K)], axis=1)
     kode = stevke[dobro].astype(np.int64) @ (3 ** np.arange(t + t * K, dtype=np.int64))
     return frozenset(np.unique(kode).tolist())
@@ -119,6 +125,7 @@ def je_prisilen_profil(prof):
     """Definicija iz navodil (t = 2) s profilom; glej gadgeti_g25.py."""
     for koda in prof:
         (cx, cy), prispevki = razpakiraj(koda, 2)
+        # 2 * (c == cx): x in y sama sta v obeh okolicah in imata barvo cx
         if cx == cy and all(min(p[c] + 2 * (c == cx) for c in range(K)) <= 1 for p in prispevki):
             return False
     return True
@@ -141,8 +148,9 @@ def je_prisilen_sat(H):
             var[kljuc] = len(var) + 1
         return var[kljuc]
 
-    klavzule = [[x("x", 0, 0)]]
+    klavzule = [[x("x", 0, 0)]]  # x ima barvo 0 (simetrija barv)
     for c in range(K):
+        # y ima isto barvo kot x
         klavzule += [[-x("x", 0, c), x("x", 1, c)], [-x("x", 1, c), x("x", 0, c)]]
     for v in H:
         klavzule.append([x("x", v, c) for c in range(K)])
@@ -150,6 +158,7 @@ def je_prisilen_sat(H):
         N = [v] + H.neighbors(v)
         klavzule.append([x("p", v, c) for c in range(K)])
         for c in range(K):
+            # pri notranjih vozliščih se priča pojavi natanko enkrat, pri x in y največ enkrat
             if v not in (0, 1):
                 klavzule.append([-x("p", v, c)] + [x("x", u, c) for u in N])
             klavzule += [[-x("p", v, c), -x("x", u, c), -x("x", w, c)] for u, w in combinations(N, 2)]

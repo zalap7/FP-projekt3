@@ -31,20 +31,25 @@ def cf_barvanje(G, k=K):
     var = {}
 
     def x(*kljuc):
+        # vsak ključ, npr. ("x", v, c), dobi svojo zaporedno številko za SAT
         if kljuc not in var:
             var[kljuc] = len(var) + 1
         return var[kljuc]
 
     klavzule = []
     for v in G:
+        # v ima vsaj eno in največ eno barvo
         klavzule.append([x("x", v, c) for c in range(k)])
         for c, d in combinations(range(k), 2):
             klavzule.append([-x("x", v, c), -x("x", v, d)])
     for v in G:
         N = [v] + G.neighbors(v)
+        # v ima vsaj eno pričo c ...
         klavzule.append([x("y", v, c) for c in range(k)])
         for c in range(k):
+            # ... barva c se v N[v] pojavi vsaj enkrat ...
             klavzule.append([-x("y", v, c)] + [x("x", u, c) for u in N])
+            # ... in nobeni dve vozlišči v N[v] je nimata hkrati
             for u, w in combinations(N, 2):
                 klavzule.append([-x("y", v, c), -x("x", u, c), -x("x", w, c)])
     with Glucose3(bootstrap_with=klavzule) as S:
@@ -73,6 +78,7 @@ def razstavi(G):
     vozlišča komponente grafa G - K4, prikljucki pa njeni sosedje v K4.
     """
     def komponente(K4):
+        # komponente grafa G - K4, to so kandidati za gadgete
         R = G.copy()
         R.delete_vertices(K4)
         return R.connected_components(sort=True)
@@ -102,6 +108,7 @@ def profil(G, notranja, prikljucki, k=K):
     rezultat = set()
     for barve in product(range(k), repeat=len(vozlisca)):
         col = dict(zip(vozlisca, barve))
+        # barvanje upoštevamo le, če so vsa notranja vozlišča dobra
         if not all(1 in Counter(col[u] for u in [v] + G.neighbors(v)).values()
                    for v in notranja):
             continue
@@ -122,6 +129,7 @@ def razsiri_barvanje_K4(K4, barve_K4, gadgeti, profili, k=K):
     gadgetom prištejemo vse možne prispevke iz profila. Na koncu mora imeti
     vsako vozlišče K4 neko barvo natanko enkrat.
     """
+    # stanje: za vsako vozlišče K4 terica (število barve 0, 1, 2 v N[v]), omejeno z 2
     zacetek = tuple(
         tuple(min(2, sum(1 for u in K4 if barve_K4[u] == c)) for c in range(k))
         for v in K4)
@@ -129,6 +137,7 @@ def razsiri_barvanje_K4(K4, barve_K4, gadgeti, profili, k=K):
     indeks = {v: i for i, v in enumerate(K4)}
     for (notranja, prikljucki), prof in zip(gadgeti, profili):
         barve_t = tuple(barve_K4[t] for t in prikljucki)
+        # prispevki gadgeta, ki se ujemajo z barvami njegovih priključkov
         moznosti = {p for b, p in prof if b == barve_t}
         nova = set()
         for stanje in stanja:
@@ -139,12 +148,14 @@ def razsiri_barvanje_K4(K4, barve_K4, gadgeti, profili, k=K):
                         st[indeks[t]][c] = min(2, st[indeks[t]][c] + vektor[c])
                 nova.add(tuple(tuple(s) for s in st))
         stanja = nova
+    # razširitev obstaja, če ima v nekem stanju vsako vozlišče K4 barvo natanko enkrat
     return any(all(1 in s for s in stanje) for stanje in stanja)
 
 
 def barvanja_K4(K4, k=K):
     """Vsa barvanja K4 do preimenovanja barv (barve po vrsti prve pojavitve)."""
     for barve in product(range(k), repeat=len(K4)):
+        # vsaka nova barva je za ena večja od največje doslej, npr. (0, 1, 1, 2), ne pa (1, 0, 0, 2)
         if all(barve[i] <= max(barve[:i], default=-1) + 1 for i in range(len(barve))):
             yield dict(zip(K4, barve))
 
@@ -168,7 +179,7 @@ def je_prisilen_po_navodilih(prof):
         ok = []
         for vektor in prispevki:
             stevila = list(vektor)
-            stevila[cx] += 2
+            stevila[cx] += 2  # x in y sta v N_H[x] (in v N_H[y]) in imata barvo cx
             ok.append(min(stevila) <= 1)
         if all(ok):
             return False

@@ -137,6 +137,7 @@ def main():
     najdeni = set()
     for r in range(1, len(gadgeti) + 1):
         for R in combinations(range(len(gadgeti)), r):
+            # novi gadget mora imeti manj notranjih vozlišč, kot jih odstranimo
             meja = sum(g25[i][0] for i in R)
             # stanja preostalih gadgetov G25 za vsako barvanje K4
             stanja = {}
@@ -150,8 +151,10 @@ def main():
             for notranjih, t, H, moz in kandidati:
                 if notranjih > meja or (notranjih == meja and not dovoli_enake):
                     continue
+                # vse postavitve priključkov na vozlišča K4 (povezave oz. lica, v vseh orientacijah)
                 for postavitev in permutations(range(4), t):
                     preizkusov += 1
+                    # kandidat je le, če ne preživi nobeno barvanje K4
                     if not all(ubije(stanja[b], postavitev, b, moz) for b in barvanja):
                         continue
                     odstrani = [v for i in R for v in gadgeti[i][0]]
