@@ -1,0 +1,227 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{slovene.ldf}{\usepackage[slovene]{babel}}{}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\setlength{\emergencystretch}{3em}
+\newcommand{\chicf}{\chi_{\mathrm{iCFc}}}
+\newcommand{\koda}[1]{\texttt{#1}}
+
+\title{\textbf{Projekt 3: Barvanja brez konfliktov -- A: eksaktne metode in gradniki}\\[0.4cm]\large Poročilo projektnega dela pri predmetu Finančni praktikum}
+\author{Zala Perpar, Manca Zupančič, Gašper Počivavšek}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Iskali smo najmanjši ravninski graf, ki za barvanje brez konfliktov glede na zaprte okolice potrebuje štiri barve. Znano je, da ima tak graf med 13 in 25 vozlišči. Z izčrpnim pregledom smo potrdili, da med vsemi 96\,262\,938 3-povezanimi ravninskimi grafi s 13 vozlišči ni protiprimera. Z zamenjavo gradnikov v znanem protiprimeru s 25 vozlišči in s krčenjem smo našli \textbf{nov ravninski protiprimer s 24 vozlišči in 51 povezavami}, ki je minimalen glede na odstranjevanje vozlišč in povezav. Najmanjši protiprimer ima torej med 13 in 24 vozlišč.
+\end{abstract}
+
+% ---------------------------------------------------------------------------
+\section{Problem}
+
+Naj bo $G$ graf. Barvanje vozlišč grafa $G$ (ne nujno pravilno) je brez konfliktov glede na zaprte okolice, če se za vsako vozlišče $v$ v njegovi zaprti okolici $N[v] = N(v)\cup\{v\}$ vsaj ena barva pojavi natanko enkrat. Najmanjše število barv, potrebnih za takšno barvanje, označimo s $\chicf(G)$.
+
+Vsako pravilno barvanje je tudi barvanje brez konfliktov, zato je $\chicf(G)\le\chi(G)$ in po izreku o štirih barvah $\chicf(G)\le 4$ za vsak ravninski graf. Fabrici, Lužar, Rindošová in Soták~\cite{fabrici} so domnevali, da za ravninske grafe zadoščajo tri barve, tudi kadar so pobarvana vsa vozlišča. Domnevo je ovrgel ravninski graf z 52 vozlišči~\cite{skrekovski}, kasneje pa je bil najden protiprimer s 25 vozlišči in 55 povezavami (v nadaljevanju $G_{25}$). Pregled vseh možnosti pa je pokazal, da je vsak ravninski graf z največ 12 vozlišči 3-obarvljiv brez konfliktov, zato ima najmanjši ravninski graf s $\chicf=4$ med 13 in 25 vozlišč.
+
+\textbf{Cilj projekta} je najti ravninski graf s $\chicf=4$ z manj kot 25 vozlišči ali utemeljiti, da ga (v določenih razredih grafov) ni. Ker je $\chicf\le4$ za ravninske grafe, za ravninski graf $G$ velja $\chicf(G)=4$ natanko tedaj, ko $G$ ni 3-obarvljiv brez konfliktov. Grafom s to lastnostjo pravimo protiprimeri.
+
+Delo je bilo razdeljeno na štiri točke: (1) program za preverjanje 3-obarvljivosti, (2) izčrpno iskanje na 13 vozliščih, (3) iskanje gradnikov in (4) krčenje znanih protiprimerov.
+
+% ---------------------------------------------------------------------------
+\section{Orodja in koda}
+
+Vse programe smo pisali v Pythonu v okolju SageMath~10.10~\cite{sage}. Za reševanje problemov SAT smo uporabili reševalnik Glucose3 iz knjižnice PySAT~\cite{pysat},
+za generiranje ravninskih grafov program \koda{plantri}~\cite{plantri}, za generiranje majhnih grafov pa \koda{geng} iz paketa nauty~\cite{nauty}. Koda in vsi izpisi so v repozitoriju \url{https://github.com/zalap7/FP-projekt3}. Osnova je zvezek \koda{koda.ipynb} z osnovnimi funkcijami za vse štiri točke in majhnimi primeri. Ker smo si delo razdelili, smo za točki 3 in 4 pripravili skripte v mapi \koda{skripte/}, ki temeljijo na funkcijah iz zvezka in so prilagojene za dolge zagone iz terminala. Pregled v točki 2 smo pognali neposredno s funkcijami iz zvezka. Izpisi vseh zagonov ter povzetka rezultatov točk 3 in 4 (\koda{povzetek\_gadgeti.md}, \koda{povzetek\_krcenje.md}) so v mapi \koda{rezultati/}.
+Navodila za namestitev in zagon so v datoteki \koda{README.md} in na začetku vsake skripte.
+
+% ---------------------------------------------------------------------------
+\section{Točka 1: preverjanje 3-obarvljivosti s SAT}
+
+Funkcija \koda{je\_brezkonfliktno\_k\_obarvljiv(G, k)} odloči, ali ima graf $G$ barvanje brez konfliktov s $k$ barvami. Problem prevedemo v formulo v konjunktivni normalni obliki (CNF) s spremenljivkami
+\[
+x_{v,c}:\ \text{vozlišče } v \text{ ima barvo } c, \qquad
+y_{v,c}:\ \text{barva } c \text{ je edinstvena v } N[v],
+\]
+za $v\in V(G)$ in $c\in\{0,\dots,k-1\}$. Formula (funkcija \koda{cnf\_barvanje}) vsebuje klavzule:
+\begin{enumerate}[noitemsep]
+  \item $\bigvee_c x_{v,c}$ in $\neg x_{v,c}\vee\neg x_{v,d}$ za $c\ne d$: vsako vozlišče ima natanko eno barvo;
+  \item $\bigvee_c y_{v,c}$: v vsaki zaprti okolici je neka barva edinstvena;
+  \item $\neg y_{v,c}\vee\bigvee_{u\in N[v]} x_{u,c}$: če je barva $c$ edinstvena v $N[v]$, jo ima vsaj eno vozlišče iz $N[v]$;
+  \item $\neg y_{v,c}\vee\neg x_{u,c}\vee\neg x_{w,c}$ za vse $u\ne w$ iz $N[v]$: če je barva $c$ edinstvena v $N[v]$, je nimata dve različni vozlišči iz $N[v]$, torej se skupaj s 3.~pravilom pojavi natanko enkrat;
+  \item $x_{v_0,0}$: prvo vozlišče $v_0$ dobi barvo 0 (imena barv so poljubna).
+\end{enumerate}
+Formulo reši funkcija \koda{resi\_cnf} z reševalnikom Glucose3. Če rešitve ni, graf ni $k$-obarvljiv brez konfliktov. Če rešitev obstaja, iz nje preberemo barvanje in ga neodvisno preverimo s funkcijo \koda{preveri\_barvanje}, ki brez SAT za vsako vozlišče prešteje barve v $N[v]$.
+
+Funkcija \koda{min\_slabe\_okolice} izračuna najmanjše število vozlišč brez edinstvene barve v zaprti okolici med vsemi 3-barvanji. Število takih vozlišč v formuli omejimo na največ $t$ (funkcija \koda{najvec\_t}), najmanjši $t$ pa poiščemo z bisekcijo.
+
+\textbf{Preizkus.} Za $G_{25}$ program potrdi, da ni 3-obarvljiv brez konfliktov, je pa 4-obarvljiv. Ker je $G_{25}$ protiprimer, ima vsako njegovo 3-barvanje vsaj eno slabo vozlišče. Funkcija \koda{min\_slabe\_okolice} je našla 3-barvanje z enim samim slabim vozliščem (vozlišče 23), kar je torej najmanj, kar je mogoče. Preizkus in izračun trajata 0,05~s. Enako velja za vse tri grafe s 24 vozlišči iz točke~3 (skripta \koda{slabe\_okolice.py}): tudi njihovo najboljše 3-barvanje ima natanko eno slabo vozlišče.
+
+% ---------------------------------------------------------------------------
+\section{Točka 2: izčrpno iskanje na 13 vozliščih}
+
+Pregledali smo dva razreda ravninskih grafov s 13 vozlišči. Funkcija \koda{preglej\_druzino} za vsak graf najprej poskusi hitri filter: požrešno pravilno 3-barvanje (vozlišča po padajočih stopnjah). Ker je vsako pravilno barvanje tudi brez konfliktov, uspeh filtra dokaže 3-obarvljivost (barvanje še preverimo s \koda{preveri\_barvanje}). Če filter ne uspe, graf preverimo s SAT.
+
+\textbf{3-povezani ravninski grafi.} Generirali smo jih z ukazom \koda{plantri -p -c3 -m3 13 r/5}, ki vrne vse enostavne 3-povezane ravninske grafe (ne le triangulacij), brez izomorfnih ponovitev. Delo je bilo razdeljeno na 5 delov ($r=0,\dots,4$), ki so tekli vzporedno.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{crrrrr}
+\toprule
+Del & Grafov & Filter & SAT & Protiprimerov & Čas [h] \\
+\midrule
+0/5 & 19\,996\,049 & 1\,564\,046 & 18\,432\,003 & 0 & 6,68 \\
+1/5 & 20\,021\,864 & 1\,534\,676 & 18\,487\,188 & 0 & 6,66 \\
+2/5 & 18\,100\,375 & 1\,354\,878 & 16\,745\,497 & 0 & 6,93 \\
+3/5 & 19\,608\,433 & 1\,516\,394 & 18\,092\,039 & 0 & 6,50 \\
+4/5 & 18\,536\,217 & 1\,397\,041 & 17\,139\,176 & 0 & 6,14 \\
+\midrule
+Skupaj & \textbf{96\,262\,938} & 7\,367\,035 & 88\,895\,903 & \textbf{0} & 32,91 \\
+\bottomrule
+\end{tabular}
+\caption{Pregled vseh 3-povezanih ravninskih grafov s 13 vozlišči.}
+\end{table}
+
+Skupno število grafov se ujema s številom 3-povezanih ravninskih grafov s 13 vozlišči iz zaporedja OEIS A000944~\cite{oeis}, kar potrjuje, da je bil pregled popoln. Hitri filter je odločil le pri 7,7~\% grafov, ostale je preveril SAT.
+
+\textbf{Grafi z vozlišči stopnje 2.} Vseh 2-povezanih ravninskih grafov s 13 vozlišči je preveč za neposredno generiranje. Zato smo vzeli 3-povezane ravninske grafe z 11 vozlišči in jim na vse možne načine dodali dve novi vozlišči stopnje 2, vsako povezano z dvema prvotnima vozliščema na skupnem licu (funkcija \koda{razsiri\_s\_stopnjo\_2}). Izomorfne ponovitve smo odstranili s kanoničnim zapisom. Pregledali smo prvi od petih delov osnovnih grafov (\koda{plantri ... 11 0/5}): 56\,730\,025 grafov, od tega 7\,511\,786 s filtrom in 49\,218\,239 s SAT, v 74,6~urah. \textbf{Protiprimera nismo našli.} Ostali štirje deli tega razreda zaradi časa niso bili pregledani.
+
+% ---------------------------------------------------------------------------
+\section{Točka 3: gradniki}
+
+\textbf{Pojmi.} Gradnik (angl.\ \emph{gadget}) je graf, ki ga z dvema ali tremi priključki pripnemo na povezavo ali trikotno lice osnove $K_4$. Gradnik s priključkoma $x,y$ je prisilen, če ne obstaja 3-barvanje z $c(x)=c(y)$, pri katerem ima vsako notranje vozlišče edinstveno barvo v zaprti okolici, v okolicah $x$ in $y$ znotraj gradnika pa se neka barva pojavi največ enkrat. Pripenjanje prisilnih gradnikov na vse povezave grafa s $\chi=4$ da protiprimer. Profil gradnika opiše, kako lahko notranja vozlišča vplivajo na okolice priključkov: za vsako barvanje priključkov pove, koliko notranjih sosedov posamezne barve imajo priključki. Iz profilov lahko za vsako od 14 barvanj $K_4$ z dinamičnim programiranjem izračunamo, ali se razširi na 3-barvanje celega grafa brez konfliktov. Gradnik dominira drugega, če nima več notranjih vozlišč in je njegov profil podmnožica profila drugega; dominiranih gradnikov pri iskanju ni treba obravnavati.
+
+\textbf{\boldmath Zgradba $G_{25}$.} $G_{25}$ je $K_4$ na vozliščih $\{0,1,2,3\}$ s petimi gradniki: na povezavah 0--1 (dvakrat), 0--2 in 1--3 imajo 5, 5, 5 in 4 notranja vozlišča, na licu $\{1,2,3\}$ pa je gradnik z 2 notranjima vozliščema. Noben gradnik ni prisilen, vsak pa je potreben: brez kateregakoli graf postane 3-obarvljiv brez konfliktov. $G_{25}$ torej potrebuje 4 barve zaradi skupnega delovanja gradnikov, prisilnost pa je le zadosten pogoj za $\chicf=4$.
+
+\textbf{Vsi majhni gradniki.} Z generatorjem \koda{geng} in testom ravninskosti smo pregledali vse gradnike z največ 6 (dva priključka) oziroma 5 (trije priključki) notranjimi vozlišči. Med njimi ni nobenega prisilnega.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c|rrr|rrr}
+\toprule
+& \multicolumn{3}{c|}{dva priključka} & \multicolumn{3}{c}{trije priključki} \\
+Notranjih & Gradnikov & Profilov & Nedominiranih & Gradnikov & Profilov & Nedominiranih \\
+\midrule
+1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+2 & 4 & 4 & 4 & 5 & 5 & 5 \\
+3 & 26 & 22 & 17 & 51 & 48 & 42 \\
+4 & 238 & 157 & 95 & 646 & 561 & 437 \\
+5 & 2\,833 & 1\,514 & 744 & 10\,077 & 8\,163 & 5\,719 \\
+6 & 41\,709 & 18\,240 & 7\,008 & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Število gradnikov, različnih profilov in nedominiranih gradnikov (izračun 485~s in 331~s).}
+\end{table}
+
+\textbf{Najmanjši prisilni gradnik.} Prisilnega gradnika ni tudi med vsemi 223\,190 grafi s 7 notranjimi vozlišči, dvojni gradnik iz~\cite{skrekovski} z 8 notranjimi vozlišči pa je prisilen. Najmanjši prisilni gradnik ima torej natanko 8 notranjih vozlišč, zato ima vsak protiprimer, sestavljen iz prisilnih gradnikov na $K_4$, vsaj $4+6\cdot8=52$ vozlišč (na lihih kolesih še več). Manjši protiprimeri nujno uporabljajo gradnike, ki niso prisilni.
+
+\textbf{Nov protiprimer s 24 vozlišči.} V $G_{25}$ smo vsako podmnožico gradnikov zamenjali z enim manjšim nedominiranim gradnikom na katerikoli povezavi ali licu $K_4$ (31 podmnožic, po 221\,352 postavitev, skupaj okoli 6\,300~s). Gradnika na povezavi 1--3 in na licu $\{1,2,3\}$ (skupaj 6 notranjih vozlišč) lahko zamenjamo z enim gradnikom s 5 notranjimi vozlišči na licu $\{1,2,3\}$. Tako dobimo dva ravninska protiprimera s 24 vozlišči (54 in 55 povezav), ki se s krčenjem (točka~4) oba skrčita v isti graf $G_{24}$ s 24 vozlišči in 51 povezavami (slika~\ref{fig:grafa}). Ponovitev zamenjav na $G_{24}$ grafa s 23 vozlišči ne da.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{grafa.png}
+\caption{Ravninski risbi grafov $G_{25}$ in $G_{24}$. Rdeče je osnova $K_4$.}
+\label{fig:grafa}
+\end{figure}
+
+\emph{Opomba k točki 3:} celice 3a--3c v \koda{koda.ipynb} so prvi osnutek. Končna verzija točke 3 so skripte v \koda{skripte/}. Definicijo prisilnega gradnika iz celice 3a skripte uporabljajo kot neodvisno preverjanje (funkcija \koda{je\_prisilen\_sat} v \koda{gadgeti\_profili.py} ima isto SAT kodiranje).
+
+% ---------------------------------------------------------------------------
+\section{Točka 4: krčenje protiprimerov}
+
+\textbf{Metode.} Iz protiprimera brišemo po eno vozlišče ali povezavo, dokler graf ostaja protiprimer. Graf je lokalno minimalen, če noben posamezen izbris ne ohrani protiprimera, in inkluzijsko minimalen, če noben njegov pravi podgraf ni protiprimer. Pojma se razlikujeta, ker barvanje brez konfliktov ni monotono: podgraf 3-obarvljivega grafa lahko potrebuje 4 barve. Implementirali smo tri postopke (skripta \koda{krcenje.py}, funkcije iz \koda{koda.ipynb}):
+\begin{itemize}[noitemsep]
+  \item \koda{skrci\_protiprimer}: požrešno, vedno izvede prvi dovoljeni izbris in vrne en lokalni minimum;
+  \item \koda{vsi\_lokalno\_minimalni}: pregled v globino po vseh zaporedjih izbrisov, ki ohranjajo protiprimer, vrne vse lokalne minimume;
+  \item \koda{vsi\_inkluzijsko\_minimalni}: rekurzivni pregled vseh podgrafov, tudi prek 3-obarvljivih vmesnih grafov.
+\end{itemize}
+Izomorfne grafe prepoznamo s kanoničnim zapisom \koda{graph6} in vsakega preverimo s SAT le enkrat. Način \koda{nakljucno} požrešno krčenje večkrat ponovi z naključnim vrstnim redom izbrisov. Pri meji števila preverjenih grafov program izpiše, da pregled ni popoln.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llcccr}
+\toprule
+Graf $(n,m)$ & Način & Popoln & Minimumov & $(n,m)$ minimumov & Čas \\
+\midrule
+$G_{25}$ (25, 55) & lokalni & da & 1 & (25, 52) & 1,9~s \\
+$G_{25}$ (25, 55) & inkluzijski, meja $10^4$ & ne & 0 & -- & 85~s \\
+$G_{24}$ (24, 54) & lokalni & da & 1 & (24, 51) & 1,5~s \\
+$G_{24}$ (24, 55) & lokalni & da & 1 & (24, 51) & 2,9~s \\
+$G_{52}$ (52, 114) & naključno, 5\,550 ponovitev & ne & 8 & vsi (40, 87) & 4,0~h \\
+$G_{52}$ (52, 114) & lokalni, meja $1{,}5\cdot10^6$ & ne & 1 & (40, 87) & 5,6~h \\
+\bottomrule
+\end{tabular}
+\caption{Rezultati krčenja. $G_{52}$ je $K_4$ z dvojnim gradnikom na vsaki povezavi.}
+\end{table}
+
+\textbf{\boldmath$G_{25}$.} Graf ima en sam lokalni minimum s 25 vozlišči in 52 povezavami: odstranimo lahko le povezave 0--18, 0--20 in 1--8, nobenega vozlišča pa ne. Do istega grafa pridemo ne glede na vrstni red izbrisov.
+
+\textbf{\boldmath$G_{24}$.} Oba protiprimera s 24 vozlišči se skrčita v izomorfna grafa s 24 vozlišči in 51 povezavami. Pregled je bil popoln, zato je $G_{24}$ lokalno minimalen.
+
+\textbf{\boldmath$G_{52}$.} Vseh 5\,550 naključnih krčenj se je končalo pri grafu s 40 vozlišči in 87 povezavami, ki pripada enemu od 8 razredov izomorfnosti. V vsakem minimumu so odstranjeni trije celi 4-cikli iz treh različnih dvojnih gradnikov, povezave $K_4$ s skrčenim gradnikom pa tvorijo trikotnik ali zvezdo (nikoli pot). Pregled vseh lokalnih minimumov ni izvedljiv: v 1,5 milijona grafov (5,6~h) je našel le en minimum. Empirično so torej vsi lokalni minimumi $G_{52}$ veliki (40, 87), dokaza pa nimamo.
+
+\textbf{Inkluzijska minimalnost.} Lastnost biti protiprimer ni monotona: graf je lahko 3-obarvljiv brez konfliktov, njegov podgraf pa spet ne. Zato pri iskanju inkluzijskih minimumov krčenja ne smemo ustaviti pri 3-obarvljivem grafu, ampak moramo pregledati vse podgrafe, ki jih je ogromno (že podmnožic povezav $G_{25}$ je $2^{55}$). Pri omejitvi na $10^4$ pregledanih podgrafov je iskanje prišlo le do majhnih 3-obarvljivih podgrafov in ni našlo nobenega protiprimera. Ali sta $G_{25}$ (25, 52) in $G_{24}$ tudi inkluzijsko minimalna, zato ostaja odprto.
+
+% ---------------------------------------------------------------------------
+\section{Preverjanje pravilnosti}
+
+\begin{itemize}[noitemsep]
+  \item Vsako barvanje, ki ga vrne SAT, neodvisno preverimo s funkcijo, ki le šteje barve v zaprtih okolicah.
+  \item Program potrdi znana rezultata: $G_{25}$ in $G_{52}$ potrebujeta 4 barve, dvojni gradnik je prisilen, en sam 4-cikel ni.
+  \item Število pregledanih 3-povezanih ravninskih grafov s 13 vozlišči se ujema z OEIS A000944.
+  \item Sestava profilov in SAT na celem grafu se ujemata za $G_{25}$ in za vseh 5 grafov $G_{25}$ brez enega gradnika. Prisilnost po profilih in po SAT se ujema na vseh 44\,811 dvopriključnih gradnikih z največ 6 notranjimi vozlišči.
+  \item Grafa s 24 vozlišči sta potrjena s tremi neodvisnimi metodami: sestavo profilov, SAT (Glucose3) s testom ravninskosti v Sage ter lastnim reševalnikom DPLL s testom ravninskosti iz knjižnice networkx.
+  \item Algoritme za krčenje smo na majhnih grafih (do 6 vozlišč, z dvema barvama namesto treh) primerjali z izčrpnim pregledom vseh podgrafov; rezultati se ujemajo. Požrešno krčenje v skripti in v zvezku da isti graf.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Sklepi}
+
+\begin{itemize}[noitemsep]
+  \item Našli smo \textbf{ravninski graf s 24 vozlišči in 51 povezavami s $\chicf=4$}, ki je lokalno minimalen. Najmanjši protiprimer ima torej med 13 in 24 vozlišči.
+  \item Med 3-povezanimi ravninskimi grafi s 13 vozlišči protiprimera ni; prav tako ga ni med pregledanim delom grafov, ki nastanejo iz 3-povezanih grafov z 11 vozlišči z dodajanjem dveh vozlišč stopnje 2.
+  \item Konstrukcija s prisilnimi gradniki ne more dati protiprimera z manj kot 52 vozlišči. Manjši protiprimeri ($G_{25}$, $G_{24}$) delujejo s skupnim učinkom gradnikov, ki sami niso prisilni.
+  \item Krčenje $G_{52}$ ne pride pod 40 vozlišč, zato iz konstrukcije s prisilnimi gradniki manjšega protiprimera ne dobimo.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section*{Uporaba umetne inteligence}
+
+Pri projektu smo uporabljali AI asistenta Claude (Anthropic, \url{https://claude.ai}) in ChatGPT (OpenAI, \url{https://chatgpt.com}): za načrtovanje pristopov (npr. ideja profilov in dominacije pri gradnikih), pisanje, razlago in testiranje kode, pripravo skript za dolge zagone ter pripravo besedila tega poročila. Vse programe smo pognali sami, kodo pregledali, rezultate pa preverili z neodvisnimi metodami, opisanimi zgoraj. Za vsebino poročila odgovarjamo avtorji.
+
+% ---------------------------------------------------------------------------
+\begin{thebibliography}{9}
+\bibitem{abel} Z.~Abel, V.~Alvarez, E.~D.~Demaine, S.~P.~Fekete, A.~Gour, A.~Hesterberg, P.~Keldenich, C.~Scheffer, Conflict-free coloring of graphs, \emph{SIAM J. Discrete Math.} 32 (2018) 2675--2702.
+\bibitem{fabrici} I.~Fabrici, B.~Lužar, S.~Rindošová, R.~Soták, Proper conflict-free and unique-maximum colorings of planar graphs with respect to neighborhoods, \emph{Discrete Appl. Math.} 324 (2023) 80--92.
+\bibitem{skrekovski} R.~Škrekovski, A counterexample: a planar graph that needs four colours for closed-neighbourhood conflict-free colouring, rokopis, 2026.
+\bibitem{plantri} G.~Brinkmann, B.~D.~McKay, Fast generation of planar graphs, \emph{MATCH Commun. Math. Comput. Chem.} 58 (2007) 323--357.
+\bibitem{nauty} B.~D.~McKay, A.~Piperno, Practical graph isomorphism, II, \emph{J. Symbolic Comput.} 60 (2014) 94--112.
+\bibitem{pysat} A.~Ignatiev, A.~Morgado, J.~Marques-Silva, PySAT: A Python toolkit for prototyping with SAT oracles, \emph{SAT 2018}, LNCS 10929 (2018) 428--437.
+\bibitem{sage} The Sage Developers, SageMath, the Sage Mathematics Software System, \url{https://www.sagemath.org}.
+\bibitem{oeis} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, zaporedje A000944, \url{https://oeis.org/A000944}.
+\end{thebibliography}
+
+\appendix
+\section{Grafi v zapisu graph6}
+
+\begin{tabular}{ll}
+$G_{25}$ (25, 55) & \verb|X~`EERMg@?C?_CgFG?A??O?LO?u??A??B???_??e??FK???K??@| \\
+$G_{25}$ skrčen (25, 52) & \verb|X~`EEQMg@?C?_CgFG?A??O?LO?q??A??@???_??e??FK???K??@| \\
+$G_{24}$ (24, 54) & \verb|W~`EERMg@?C?_CgFW?A??o?A??e?@q??@???K??B??BM??B| \\
+$G_{24}$ (24, 55) & \verb|W~`EERMg@?C?_CgFW?A??o?A??e?@q??@_??K??B_??k??L| \\
+$G_{24}$ (24, 51) & \verb|W~`EEQMg@?C?_CgFG?A??O?A??e?@q??@???K??B??BM??B| \\
+\end{tabular}
+
+\end{document}

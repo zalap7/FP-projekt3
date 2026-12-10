@@ -15,6 +15,8 @@ Tu so zbrani rezultati in ugotovitve.
 | G25 (25, 55) | inkluzijski | 10000 | ne | 0 | – | 9985 | 84,5 s | `krcenje_G25_inkluzijski.txt` |
 | G52 (52, 114) | nakljucno, 5000 ponovitev (seme 3) | – | ne | 8 | vsi (40, 87) | 971770 | 3,6 h | `krcenje_G52_nakljucno_5000.txt` |
 | G52 (52, 114) | lokalni | 1500000 | ne | 1 | (40, 87) | 1500000 | 5,6 h | `krcenje_G52_lokalni_1500k.txt` |
+| G24 (24, 54), iz točke 3 | lokalni | brez | da | 1 | (24, 51) | 522 | 1,5 s | `krcenje_G24_m54.txt` |
+| G24 (24, 55), iz točke 3 | lokalni | brez | da | 1 | (24, 51) | 1052 | 2,9 s | `krcenje_G24_m55.txt` |
 
 ## Ugotovitve
 
@@ -27,6 +29,14 @@ Tu so zbrani rezultati in ugotovitve.
 - Nobenega vozlišča ni mogoče odstraniti: brez katerega koli vozlišča graf postane
   brezkonfliktno 3-obarvljiv. Krčenje G25 zato ne da protiprimera z manj kot 25 vozlišči.
 - Skrčeni graf (graph6): `` X~`EEQMg@?C?_CgFG?A??O?LO?q??A??@???_??e??FK???K??@ ``
+
+### Grafa s 24 vozlišči iz točke 3
+
+- Oba nova protiprimera s 24 vozlišči (54 in 55 povezav), ki ju je našla točka 3, smo skrčili s
+  to skripto (pognala Manca). Pregled je bil v obeh primerih popoln in vsak ima en sam lokalni
+  minimum s 24 vozlišči in 51 povezavami.
+- Oba minimuma sta izomorfna, torej je to en sam graf G24: najmanjši znani protiprimer
+  (24 vozlišč, 51 povezav), ki je lokalno minimalen.
 
 ### G52 (naključno krčenje, 50 ponovitev)
 
