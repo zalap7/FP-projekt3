@@ -43,7 +43,7 @@ Delo je bilo razdeljeno na štiri točke: (1) program za preverjanje 3-obarvljiv
 \section{Orodja in koda}
 
 Vse programe smo pisali v Pythonu v okolju SageMath~10.10~\cite{sage}. Za reševanje problemov SAT smo uporabili reševalnik Glucose3 iz knjižnice PySAT~\cite{pysat},
-za generiranje ravninskih grafov program \koda{plantri}~\cite{plantri}, za generiranje majhnih grafov pa \koda{geng} iz paketa nauty~\cite{nauty}. Koda in vsi izpisi so v repozitoriju \url{https://github.com/zalap7/FP-projekt3}. Osnova je zvezek \koda{koda.ipynb} z osnovnimi funkcijami za vse štiri točke in majhnimi primeri. Ker smo si delo razdelili, smo za točki 3 in 4 pripravili skripte v mapi \koda{skripte/}, ki temeljijo na funkcijah iz zvezka in so prilagojene za dolge zagone iz terminala. Pregled v točki 2 smo pognali neposredno s funkcijami iz zvezka. Izpisi vseh zagonov ter povzetka rezultatov točk 3 in 4 (\koda{povzetek\_gadgeti.md}, \koda{povzetek\_krcenje.md}) so v mapi \koda{rezultati/}.
+za generiranje ravninskih grafov program \koda{plantri}~\cite{plantri}, za generiranje majhnih grafov pa \koda{geng} iz paketa nauty~\cite{nauty}. Koda in vsi izpisi so v repozitoriju \url{https://github.com/zalap7/FP-projekt3}. Osnova je zvezek \koda{koda.ipynb} z osnovnimi funkcijami za vse štiri točke in majhnimi primeri. Ker smo si delo razdelili, smo za točki 3 in 4 pripravili skripte v mapi \koda{skripte/}, prilagojene za dolge zagone iz terminala. Skripta za točko 4 uporablja funkcije iz zvezka, skripte za točko 3 pa so napisane na novo in definicijo prisilnega gradnika iz zvezka uporabljajo le za preverjanje. Pregled v točki 2 smo pognali neposredno s funkcijami iz zvezka. Izpisi vseh zagonov ter povzetka rezultatov točk 3 in 4 (\koda{povzetek\_gadgeti.md}, \koda{povzetek\_krcenje.md}) so v mapi \koda{rezultati/}.
 Navodila za namestitev in zagon so v datoteki \koda{README.md} in na začetku vsake skripte.
 
 % ---------------------------------------------------------------------------
@@ -100,11 +100,11 @@ Skupno število grafov se ujema s številom 3-povezanih ravninskih grafov s 13 v
 % ---------------------------------------------------------------------------
 \section{Točka 3: gradniki}
 
-\textbf{Pojmi.} Gradnik (angl.\ \emph{gadget}) je graf, ki ga z dvema ali tremi priključki pripnemo na povezavo ali trikotno lice osnove $K_4$. Gradnik s priključkoma $x,y$ je prisilen, če ne obstaja 3-barvanje z $c(x)=c(y)$, pri katerem ima vsako notranje vozlišče edinstveno barvo v zaprti okolici, v okolicah $x$ in $y$ znotraj gradnika pa se neka barva pojavi največ enkrat. Pripenjanje prisilnih gradnikov na vse povezave grafa s $\chi=4$ da protiprimer. Profil gradnika opiše, kako lahko notranja vozlišča vplivajo na okolice priključkov: za vsako barvanje priključkov pove, koliko notranjih sosedov posamezne barve imajo priključki. Iz profilov lahko za vsako od 14 barvanj $K_4$ z dinamičnim programiranjem izračunamo, ali se razširi na 3-barvanje celega grafa brez konfliktov. Gradnik dominira drugega, če nima več notranjih vozlišč in je njegov profil podmnožica profila drugega; dominiranih gradnikov pri iskanju ni treba obravnavati.
+\textbf{Pojmi.} Gradnik (angl.\ \emph{gadget}) je graf, ki ga z dvema ali tremi priključki pripnemo na povezavo ali trikotno lice osnove $K_4$. Gradnik s priključkoma $x,y$ je prisilen, če ne obstaja 3-barvanje z $c(x)=c(y)$, pri katerem ima vsako notranje vozlišče edinstveno barvo v zaprti okolici, v okolicah $x$ in $y$ znotraj gradnika pa se neka barva pojavi največ enkrat. Pripenjanje prisilnih gradnikov na vse povezave grafa s $\chi=4$ da protiprimer. Profil gradnika opiše, kako lahko notranja vozlišča vplivajo na okolice priključkov: za vsako barvanje priključkov pove, koliko notranjih sosedov posamezne barve imajo priključki. Upoštevamo le barvanja, pri katerih imajo vsa notranja vozlišča edinstveno barvo v zaprti okolici, sosede pa štejemo do 2 (več nas ne zanima, saj gledamo le, ali se barva pojavi natanko enkrat). Iz profilov lahko za vsako od 14 barvanj $K_4$ z dinamičnim programiranjem izračunamo, ali se razširi na 3-barvanje celega grafa brez konfliktov. Gradnik dominira drugega, če nima več notranjih vozlišč in je njegov profil podmnožica profila drugega; dominiranih gradnikov pri iskanju ni treba obravnavati.
 
 \textbf{\boldmath Zgradba $G_{25}$.} $G_{25}$ je $K_4$ na vozliščih $\{0,1,2,3\}$ s petimi gradniki: na povezavah 0--1 (dvakrat), 0--2 in 1--3 imajo 5, 5, 5 in 4 notranja vozlišča, na licu $\{1,2,3\}$ pa je gradnik z 2 notranjima vozliščema. Noben gradnik ni prisilen, vsak pa je potreben: brez kateregakoli graf postane 3-obarvljiv brez konfliktov. $G_{25}$ torej potrebuje 4 barve zaradi skupnega delovanja gradnikov, prisilnost pa je le zadosten pogoj za $\chicf=4$.
 
-\textbf{Vsi majhni gradniki.} Z generatorjem \koda{geng} in testom ravninskosti smo pregledali vse gradnike z največ 6 (dva priključka) oziroma 5 (trije priključki) notranjimi vozlišči. Med njimi ni nobenega prisilnega.
+\textbf{Vsi majhni gradniki.} Z generatorjem \koda{geng} in testom ravninskosti smo pregledali vse gradnike z največ 6 (dva priključka) oziroma 5 (trije priključki) notranjimi vozlišči. Med dvopriključnimi ni nobenega prisilnega.
 
 \begin{table}[H]
 \centering
@@ -124,9 +124,9 @@ Notranjih & Gradnikov & Profilov & Nedominiranih & Gradnikov & Profilov & Nedomi
 \caption{Število gradnikov, različnih profilov in nedominiranih gradnikov (izračun 485~s in 331~s).}
 \end{table}
 
-\textbf{Najmanjši prisilni gradnik.} Prisilnega gradnika ni tudi med vsemi 223\,190 grafi s 7 notranjimi vozlišči, dvojni gradnik iz~\cite{skrekovski} z 8 notranjimi vozlišči pa je prisilen. Najmanjši prisilni gradnik ima torej natanko 8 notranjih vozlišč, zato ima vsak protiprimer, sestavljen iz prisilnih gradnikov na $K_4$, vsaj $4+6\cdot8=52$ vozlišč (na lihih kolesih še več). Manjši protiprimeri nujno uporabljajo gradnike, ki niso prisilni.
+\textbf{Najmanjši prisilni gradnik.} Prisilnega gradnika ni tudi med vsemi gradniki s 7 notranjimi vozlišči (223\,190 povezanih grafov z 9 vozlišči, vsi pari priključkov), dvojni gradnik iz~\cite{skrekovski} z 8 notranjimi vozlišči pa je prisilen. Najmanjši prisilni gradnik ima torej natanko 8 notranjih vozlišč, zato ima vsak protiprimer, sestavljen iz prisilnih gradnikov na $K_4$, vsaj $4+6\cdot8=52$ vozlišč (na lihih kolesih še več). Manjši protiprimeri nujno uporabljajo gradnike, ki niso prisilni.
 
-\textbf{Nov protiprimer s 24 vozlišči.} V $G_{25}$ smo vsako podmnožico gradnikov zamenjali z enim manjšim nedominiranim gradnikom na katerikoli povezavi ali licu $K_4$ (31 podmnožic, po 221\,352 postavitev, skupaj okoli 6\,300~s). Gradnika na povezavi 1--3 in na licu $\{1,2,3\}$ (skupaj 6 notranjih vozlišč) lahko zamenjamo z enim gradnikom s 5 notranjimi vozlišči na licu $\{1,2,3\}$. Tako dobimo dva ravninska protiprimera s 24 vozlišči (54 in 55 povezav), ki se s krčenjem (točka~4) oba skrčita v isti graf $G_{24}$ s 24 vozlišči in 51 povezavami (slika~\ref{fig:grafa}). Ponovitev zamenjav na $G_{24}$ grafa s 23 vozlišči ne da.
+\textbf{Nov protiprimer s 24 vozlišči.} V $G_{25}$ smo vsako podmnožico gradnikov zamenjali z enim manjšim nedominiranim gradnikom na katerikoli povezavi ali licu $K_4$ (31 podmnožic, do 221\,352 postavitev, skupaj okoli 6\,300~s). Gradnika na povezavi 1--3 in na licu $\{1,2,3\}$ (skupaj 6 notranjih vozlišč) lahko zamenjamo z enim gradnikom s 5 notranjimi vozlišči na licu $\{1,2,3\}$. Tako dobimo dva ravninska protiprimera s 24 vozlišči (54 in 55 povezav), ki se s krčenjem (točka~4) oba skrčita v isti graf $G_{24}$ s 24 vozlišči in 51 povezavami (slika~\ref{fig:grafa}). Ponovitev zamenjav na $G_{24}$ (z enim manjšim gradnikom) grafa s 23 vozlišči ne da.
 
 \begin{figure}[H]
 \centering
@@ -179,10 +179,10 @@ $G_{52}$ (52, 114) & lokalni, meja $1{,}5\cdot10^6$ & ne & 1 & (40, 87) & 5,6~h 
 
 \begin{itemize}[noitemsep]
   \item Vsako barvanje, ki ga vrne SAT, neodvisno preverimo s funkcijo, ki le šteje barve v zaprtih okolicah.
-  \item Program potrdi znana rezultata: $G_{25}$ in $G_{52}$ potrebujeta 4 barve, dvojni gradnik je prisilen, en sam 4-cikel ni.
+  \item Program potrdi znana rezultata: $G_{25}$ in $G_{52}$ potrebujeta 4 barve, dvojni gradnik je prisilen.
   \item Število pregledanih 3-povezanih ravninskih grafov s 13 vozlišči se ujema z OEIS A000944.
   \item Sestava profilov in SAT na celem grafu se ujemata za $G_{25}$ in za vseh 5 grafov $G_{25}$ brez enega gradnika. Prisilnost po profilih in po SAT se ujema na vseh 44\,811 dvopriključnih gradnikih z največ 6 notranjimi vozlišči.
-  \item Grafa s 24 vozlišči sta potrjena s tremi neodvisnimi metodami: sestavo profilov, SAT (Glucose3) s testom ravninskosti v Sage ter lastnim reševalnikom DPLL s testom ravninskosti iz knjižnice networkx.
+  \item Grafa s 24 vozlišči sta potrjena z dvema neodvisnima metodama, ki se ujemata: s sestavo profilov ter s SAT (Glucose3) in testom ravninskosti v Sage. Pri krčenju (točka 4) vsak vmesni graf ponovno preverimo s SAT.
   \item Algoritme za krčenje smo na majhnih grafih (do 6 vozlišč, z dvema barvama namesto treh) primerjali z izčrpnim pregledom vseh podgrafov; rezultati se ujemajo. Požrešno krčenje v skripti in v zvezku da isti graf.
 \end{itemize}
 
@@ -193,7 +193,7 @@ $G_{52}$ (52, 114) & lokalni, meja $1{,}5\cdot10^6$ & ne & 1 & (40, 87) & 5,6~h 
   \item Našli smo \textbf{ravninski graf s 24 vozlišči in 51 povezavami s $\chicf=4$}, ki je lokalno minimalen. Najmanjši protiprimer ima torej med 13 in 24 vozlišči.
   \item Med 3-povezanimi ravninskimi grafi s 13 vozlišči protiprimera ni; prav tako ga ni med pregledanim delom grafov, ki nastanejo iz 3-povezanih grafov z 11 vozlišči z dodajanjem dveh vozlišč stopnje 2.
   \item Konstrukcija s prisilnimi gradniki ne more dati protiprimera z manj kot 52 vozlišči. Manjši protiprimeri ($G_{25}$, $G_{24}$) delujejo s skupnim učinkom gradnikov, ki sami niso prisilni.
-  \item Krčenje $G_{52}$ ne pride pod 40 vozlišč, zato iz konstrukcije s prisilnimi gradniki manjšega protiprimera ne dobimo.
+  \item V 5\,550 naključnih krčenjih $G_{52}$ ne pride pod 40 vozlišč, zato iz konstrukcije s prisilnimi gradniki manjšega protiprimera ne dobimo.
 \end{itemize}
 
 % ---------------------------------------------------------------------------
