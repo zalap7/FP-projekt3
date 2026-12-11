@@ -119,9 +119,9 @@ Zgradba (K4 = {0, 1, 2, 3}): gadgeti 1, 2, 3 iz G25 (vozlišča 4–18) in nov g
 - graf z m = 55: (1,19), (1,20), (1,22), (1,23), (2,20), (2,21), (2,22), (2,23),
   (3,21), (3,22), (19,23), (20,23), (21,22), (22,23).
 
-Preverjanje: (1) sestava profilov, (2) SAT (Glucose) na celem grafu in test
-ravninskosti v Sage, (3) neodvisno še z drugim SAT reševalnikom (lasten DPLL) in testom
-ravninskosti iz knjižnice networkx. Vse tri metode se ujemajo.
+Preverjanje: (1) sestava profilov in (2) SAT (Glucose) na celem grafu s testom
+ravninskosti v Sage; metodi se ujemata. Pri krčenju (točka 4) je vsak vmesni graf
+znova preverjen s SAT.
 
 **Krčenje (skripta `krcenje.py` iz točke 4, način lokalni)** na obeh grafih s 24
 vozlišči (izpisa `krcenje_G24_m54.txt`, `krcenje_G24_m55.txt`): oba se skrčita na
@@ -172,14 +172,11 @@ Gadgetov z 8 notranjimi vozlišči nismo pregledali v celoti (11,7 milijona graf
 - Sestava profilov in SAT na celem grafu se ujemata za G25 in za vseh 5 grafov
   G25 brez enega gadgeta; barvanja iz SAT so preverjena še z neodvisno preprosto
   funkcijo `je_cf`.
-- Hitri (numpy) izračun profila se ujema z izčrpnim izračunom iz koraka 1 na vseh
-  petih gadgetih G25.
 - Prisilnost po navodilih: profil in SAT (isto kodiranje kot `je_prisilni_gadget` v
   `koda.ipynb`) se ujemata na vseh 44 811 dvopriključnih gadgetih do 6 notranjih
   vozlišč.
 - `prisilni_gadgeti.py`: ob vsakem zagonu preveri, da je dvojni gadget prisilen po
-  obeh metodah; numpy in SAT se ujemata na vseh 8920 parih priključkov v grafih s 6
-  in 7 vozlišči; en sam 4-cikel iz članka ni prisilen.
+  obeh metodah (numpy in SAT); vsak najden prisilni gadget bi preverila še s SAT.
 - Vsak kandidat v koraku 3 se preveri s testom ravninskosti in s SAT na celem grafu.
 
 ## Uporaba AI
